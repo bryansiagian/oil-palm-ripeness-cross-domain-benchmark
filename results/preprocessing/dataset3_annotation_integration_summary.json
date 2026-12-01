@@ -1,0 +1,434 @@
+{
+    "dataset": "dataset3",
+    "stage": "M4.5.9",
+    "source": "data/annotation/dataset3/exports",
+    "destination": "data/annotation/dataset3/integrated",
+    "image_source_policy": "roboflow_export",
+    "original_manifest_images": 354,
+    "excluded_images": {
+        "d3_train_0189.jpg": {
+            "retained_image": "d3_train_0172.jpg",
+            "reason": "Confirmed same-split pixel-level duplicate",
+            "duplicate_type": "same_split"
+        },
+        "d3_train_0171.jpg": {
+            "retained_image": "d3_test_0044.jpg",
+            "reason": "Confirmed cross-split pixel-level duplicate",
+            "duplicate_type": "cross_split"
+        }
+    },
+    "filename_aliases": {
+        "test": {
+            "d3_train_0171.jpg": "d3_test_0044.jpg"
+        }
+    },
+    "target_classes": {
+        "Unripe": 0,
+        "Ripe": 1
+    },
+    "bounding_box_policy": {
+        "numerical_tolerance": 1e-06,
+        "maximum_clipping_overflow": 0.0001,
+        "correction_method": "boundary_clipping"
+    },
+    "transformation_policy": {
+        "maximum_hamming_distance": 2,
+        "matching_dimensions_required": true,
+        "unique_best_transform_required": true,
+        "neutral_export_exif_required": true,
+        "bounding_box_rotation_applied": false,
+        "export_image_bytes_preserved": true
+    },
+    "splits": {
+        "train": {
+            "exported_images": 279,
+            "integrated_images": 278,
+            "integrated_labels": 278,
+            "exported_objects": 290,
+            "integrated_objects": 289,
+            "excluded_objects": 1,
+            "source_class_distribution": {
+                "Unripe": 121,
+                "Ripe": 157
+            },
+            "object_class_distribution": {
+                "Unripe": 129,
+                "Ripe": 160
+            },
+            "class_mapping": {
+                "0": 1,
+                "1": 0
+            },
+            "transformation_distribution": {
+                "identity": 157,
+                "rotate_180": 48,
+                "rotate_270": 10,
+                "rotate_90": 63
+            },
+            "hamming_distance_distribution": {
+                "0": 265,
+                "2": 13
+            },
+            "clipped_bounding_boxes": 7,
+            "bbox_corrections": [
+                {
+                    "label_file": "data/annotation/dataset3/exports/roboflow_train/train/labels/d3_train_0019_jpg.rf.9446ecbad21abcffa5d83466524a7c37.txt",
+                    "line_number": 1,
+                    "original_bbox": [
+                        0.5352112676056338,
+                        0.6510964332892999,
+                        0.9295774647887324,
+                        0.6978203434610304
+                    ],
+                    "corrected_bbox": [
+                        0.5352112676056338,
+                        0.6510931307793923,
+                        0.9295774647887325,
+                        0.6978137384412153
+                    ],
+                    "original_corners": [
+                        0.07042253521126757,
+                        0.3021862615587847,
+                        1.0,
+                        1.000006605019815
+                    ],
+                    "corrected_corners": [
+                        0.07042253521126757,
+                        0.3021862615587847,
+                        1.0,
+                        1.0
+                    ],
+                    "overflow": 6.605019815086877e-06,
+                    "correction_type": "boundary_clipping",
+                    "source_class_id": 0,
+                    "target_class_id": 1,
+                    "image": "d3_train_0019.jpg",
+                    "split": "train"
+                },
+                {
+                    "label_file": "data/annotation/dataset3/exports/roboflow_train/train/labels/d3_train_0028_jpg.rf.a2ed3f191277ac5a5c5eb13b39f79d22.txt",
+                    "line_number": 1,
+                    "original_bbox": [
+                        0.3944542253521127,
+                        0.4353632760898283,
+                        0.7889084507042254,
+                        0.8707397622192866
+                    ],
+                    "corrected_bbox": [
+                        0.3944542253521127,
+                        0.4353665785997358,
+                        0.7889084507042254,
+                        0.8707331571994716
+                    ],
+                    "original_corners": [
+                        0.0,
+                        -6.6050198150313655e-06,
+                        0.7889084507042254,
+                        0.8707331571994716
+                    ],
+                    "corrected_corners": [
+                        0.0,
+                        0.0,
+                        0.7889084507042254,
+                        0.8707331571994716
+                    ],
+                    "overflow": 6.6050198150313655e-06,
+                    "correction_type": "boundary_clipping",
+                    "source_class_id": 0,
+                    "target_class_id": 1,
+                    "image": "d3_train_0028.jpg",
+                    "split": "train"
+                },
+                {
+                    "label_file": "data/annotation/dataset3/exports/roboflow_train/train/labels/d3_train_0032_jpg.rf.d78255fbd5822fac7afd098e8a8fbe36.txt",
+                    "line_number": 1,
+                    "original_bbox": [
+                        0.5251584507042254,
+                        0.5592998678996037,
+                        0.949700704225352,
+                        0.5222589167767504
+                    ],
+                    "corrected_bbox": [
+                        0.5251540492957747,
+                        0.5592998678996037,
+                        0.9496919014084506,
+                        0.5222589167767504
+                    ],
+                    "original_corners": [
+                        0.05030809859154939,
+                        0.29817040951122853,
+                        1.0000088028169014,
+                        0.8204293262879789
+                    ],
+                    "corrected_corners": [
+                        0.05030809859154939,
+                        0.29817040951122853,
+                        1.0,
+                        0.8204293262879789
+                    ],
+                    "overflow": 8.802816901409827e-06,
+                    "correction_type": "boundary_clipping",
+                    "source_class_id": 0,
+                    "target_class_id": 1,
+                    "image": "d3_train_0032.jpg",
+                    "split": "train"
+                },
+                {
+                    "label_file": "data/annotation/dataset3/exports/roboflow_train/train/labels/d3_train_0040_jpg.rf.a8593434c51e37f5dc27044b2da2837b.txt",
+                    "line_number": 1,
+                    "original_bbox": [
+                        0.5539260563380282,
+                        0.5342932628797886,
+                        0.8921654929577465,
+                        0.7680581241743725
+                    ],
+                    "corrected_bbox": [
+                        0.5539216549295775,
+                        0.5342932628797886,
+                        0.8921566901408451,
+                        0.7680581241743725
+                    ],
+                    "original_corners": [
+                        0.10784330985915491,
+                        0.1502642007926024,
+                        1.0000088028169014,
+                        0.9183223249669749
+                    ],
+                    "corrected_corners": [
+                        0.10784330985915491,
+                        0.1502642007926024,
+                        1.0,
+                        0.9183223249669749
+                    ],
+                    "overflow": 8.802816901409827e-06,
+                    "correction_type": "boundary_clipping",
+                    "source_class_id": 0,
+                    "target_class_id": 1,
+                    "image": "d3_train_0040.jpg",
+                    "split": "train"
+                },
+                {
+                    "label_file": "data/annotation/dataset3/exports/roboflow_train/train/labels/d3_train_0054_jpg.rf.2222372bcb174e8016d3c60f07c29a42.txt",
+                    "line_number": 1,
+                    "original_bbox": [
+                        0.6264320388349514,
+                        0.41857758620689656,
+                        0.4916140776699029,
+                        0.837176724137931
+                    ],
+                    "corrected_bbox": [
+                        0.6264320388349514,
+                        0.418582974137931,
+                        0.49161407766990295,
+                        0.837165948275862
+                    ],
+                    "original_corners": [
+                        0.3806249999999999,
+                        -1.077586206893466e-05,
+                        0.8722390776699028,
+                        0.837165948275862
+                    ],
+                    "corrected_corners": [
+                        0.3806249999999999,
+                        0.0,
+                        0.8722390776699028,
+                        0.837165948275862
+                    ],
+                    "overflow": 1.077586206893466e-05,
+                    "correction_type": "boundary_clipping",
+                    "source_class_id": 0,
+                    "target_class_id": 1,
+                    "image": "d3_train_0054.jpg",
+                    "split": "train"
+                },
+                {
+                    "label_file": "data/annotation/dataset3/exports/roboflow_train/train/labels/d3_train_0279_jpg.rf.0090ad2b07cfeb50d18fb39d19ea64a9.txt",
+                    "line_number": 1,
+                    "original_bbox": [
+                        0.4582562747688243,
+                        0.4235035211267606,
+                        0.792338177014531,
+                        0.847024647887324
+                    ],
+                    "corrected_bbox": [
+                        0.45825627476882436,
+                        0.4235079225352113,
+                        0.792338177014531,
+                        0.8470158450704226
+                    ],
+                    "original_corners": [
+                        0.06208718626155879,
+                        -8.802816901409827e-06,
+                        0.8544253632760899,
+                        0.8470158450704226
+                    ],
+                    "corrected_corners": [
+                        0.06208718626155879,
+                        0.0,
+                        0.8544253632760899,
+                        0.8470158450704226
+                    ],
+                    "overflow": 8.802816901409827e-06,
+                    "correction_type": "boundary_clipping",
+                    "source_class_id": 1,
+                    "target_class_id": 0,
+                    "image": "d3_train_0279.jpg",
+                    "split": "train"
+                },
+                {
+                    "label_file": "data/annotation/dataset3/exports/roboflow_train/train/labels/d3_train_0280_jpg.rf.3082fd75879bfcb598d0973ec7229856.txt",
+                    "line_number": 1,
+                    "original_bbox": [
+                        0.524002642007926,
+                        0.5649295774647888,
+                        0.8993791281373845,
+                        0.8701584507042254
+                    ],
+                    "corrected_bbox": [
+                        0.524002642007926,
+                        0.5649251760563381,
+                        0.8993791281373844,
+                        0.8701496478873239
+                    ],
+                    "original_corners": [
+                        0.07431307793923375,
+                        0.1298503521126761,
+                        0.9736922060766182,
+                        1.0000088028169014
+                    ],
+                    "corrected_corners": [
+                        0.07431307793923375,
+                        0.1298503521126761,
+                        0.9736922060766182,
+                        1.0
+                    ],
+                    "overflow": 8.802816901409827e-06,
+                    "correction_type": "boundary_clipping",
+                    "source_class_id": 1,
+                    "target_class_id": 0,
+                    "image": "d3_train_0280.jpg",
+                    "split": "train"
+                }
+            ],
+            "skipped_exports": [
+                {
+                    "image": "d3_train_0171.jpg",
+                    "exported_image": "data/annotation/dataset3/exports/roboflow_train/train/images/d3_train_0171_jpg.rf.6127efd4710a0f36fe6ce522068fa87c.jpg",
+                    "excluded_objects": 1,
+                    "reason": "Confirmed cross-split pixel-level duplicate",
+                    "transformation": {
+                        "transformation": "rotate_90",
+                        "hamming_distance": 0,
+                        "original_size": [
+                            3200,
+                            2400
+                        ],
+                        "exported_size": [
+                            2400,
+                            3200
+                        ],
+                        "original_exif_orientation": 6,
+                        "exported_exif_orientation": 1,
+                        "transformed_pixel_match": false,
+                        "exported_pixel_sha256": "661e6fac4ee9baa960cb6d02241a257d4ee55a47e8812cd002c1e2dda299bc1c",
+                        "original_pixel_sha256": "d2b33c409d5646665273ff7c44440c26ebac074000651232be094dea31f4fd2e"
+                    }
+                }
+            ]
+        },
+        "test": {
+            "exported_images": 74,
+            "integrated_images": 74,
+            "integrated_labels": 74,
+            "exported_objects": 74,
+            "integrated_objects": 74,
+            "excluded_objects": 0,
+            "source_class_distribution": {
+                "Unripe": 34,
+                "Ripe": 40
+            },
+            "object_class_distribution": {
+                "Unripe": 35,
+                "Ripe": 39
+            },
+            "class_mapping": {
+                "0": 1,
+                "1": 0
+            },
+            "transformation_distribution": {
+                "rotate_180": 23,
+                "identity": 33,
+                "rotate_90": 15,
+                "rotate_270": 3
+            },
+            "hamming_distance_distribution": {
+                "0": 69,
+                "2": 5
+            },
+            "clipped_bounding_boxes": 1,
+            "bbox_corrections": [
+                {
+                    "label_file": "data/annotation/dataset3/exports/roboflow_test/train/labels/d3_test_0034_jpg.rf.5b0e94ed82975587e12fe6d35f8bd067.txt",
+                    "line_number": 1,
+                    "original_bbox": [
+                        0.5451232394366197,
+                        0.5131439894319683,
+                        0.9097711267605634,
+                        0.7257727873183619
+                    ],
+                    "corrected_bbox": [
+                        0.545118838028169,
+                        0.5131439894319683,
+                        0.9097623239436621,
+                        0.7257727873183619
+                    ],
+                    "original_corners": [
+                        0.09023767605633798,
+                        0.1502575957727873,
+                        1.0000088028169014,
+                        0.8760303830911492
+                    ],
+                    "corrected_corners": [
+                        0.09023767605633798,
+                        0.1502575957727873,
+                        1.0,
+                        0.8760303830911492
+                    ],
+                    "overflow": 8.802816901409827e-06,
+                    "correction_type": "boundary_clipping",
+                    "source_class_id": 0,
+                    "target_class_id": 1,
+                    "image": "d3_test_0034.jpg",
+                    "split": "test"
+                }
+            ],
+            "skipped_exports": []
+        }
+    },
+    "totals": {
+        "exported_images": 353,
+        "integrated_images": 352,
+        "integrated_labels": 352,
+        "exported_objects": 364,
+        "integrated_objects": 363,
+        "excluded_objects": 1,
+        "excluded_original_images": 2,
+        "clipped_bounding_boxes": 8,
+        "unique_original_pixel_hashes": 352,
+        "unique_exported_pixel_hashes": 352,
+        "remaining_pixel_duplicate_groups": 0
+    },
+    "original_test_split_preserved": true,
+    "raw_data_modified": false,
+    "original_annotation_images_modified": false,
+    "export_data_modified": false,
+    "visual_annotation_validation": "PENDING",
+    "near_duplicate_validation": "PENDING",
+    "limitations": [
+        "Perceptual hash similarity supports image identity checks but does not prove exact geometric equivalence.",
+        "Exported images may contain JPEG re-encoding differences.",
+        "Bounding box semantic quality requires visual validation.",
+        "Near-duplicate leakage detection remains a separate validation stage."
+    ],
+    "integration_status": "COMPLETED"
+}
