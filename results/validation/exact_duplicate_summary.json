@@ -1,0 +1,61 @@
+{
+    "validation_stage": "M5.3",
+    "validation_type": "exact_duplicate_detection",
+    "hash_algorithm": "SHA-256",
+    "requested_datasets": [
+        "dataset1",
+        "dataset2"
+    ],
+    "datasets": {
+        "dataset1": {
+            "total_images": 2889,
+            "unique_sha256_hashes": 2889,
+            "duplicate_groups_involved": 0,
+            "images_in_duplicate_groups": 0,
+            "redundant_images_within_dataset": 0,
+            "same_split_duplicate_groups": 0,
+            "cross_split_duplicate_groups": 0,
+            "cross_dataset_duplicate_groups": 0,
+            "splits": {
+                "train": 2046,
+                "valid": 578,
+                "test": 265
+            }
+        },
+        "dataset2": {
+            "total_images": 8064,
+            "unique_sha256_hashes": 8064,
+            "duplicate_groups_involved": 0,
+            "images_in_duplicate_groups": 0,
+            "redundant_images_within_dataset": 0,
+            "same_split_duplicate_groups": 0,
+            "cross_split_duplicate_groups": 0,
+            "cross_dataset_duplicate_groups": 0,
+            "splits": {
+                "train": 6080,
+                "valid": 1337,
+                "test": 647
+            }
+        }
+    },
+    "totals": {
+        "datasets_scanned": 2,
+        "total_images": 10953,
+        "unique_sha256_hashes": 10953,
+        "duplicate_hash_groups": 0,
+        "images_in_duplicate_groups": 0,
+        "redundant_images": 0,
+        "same_split_duplicate_groups": 0,
+        "cross_split_duplicate_groups": 0,
+        "cross_dataset_duplicate_groups": 0,
+        "cross_dataset_cross_split_groups": 0,
+        "redundant_image_rate": 0.0
+    },
+    "duplicate_groups": [],
+    "dataset_modified": false,
+    "duplicates_removed": 0,
+    "scan_status": "COMPLETED",
+    "validation_status": "PASSED",
+    "near_duplicate_detection": "PENDING",
+    "leakage_mitigation": "PENDING"
+}
