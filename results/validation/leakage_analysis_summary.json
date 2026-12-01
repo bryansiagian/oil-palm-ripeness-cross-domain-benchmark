@@ -1,0 +1,90 @@
+{
+    "validation_stage": "M5.5.1",
+    "validation_type": "leakage_analysis_and_prioritization",
+    "requested_datasets": [
+        "dataset1",
+        "dataset2"
+    ],
+    "hamming_threshold": 8,
+    "datasets": {
+        "dataset1": {
+            "total_images": 2889,
+            "internal_candidate_pairs": 1855,
+            "same_split_pairs": 1012,
+            "cross_split_pairs": 843,
+            "train_test_pairs": 220,
+            "train_valid_pairs": 556,
+            "valid_test_pairs": 67,
+            "cross_dataset_pairs_involved": 0
+        },
+        "dataset2": {
+            "total_images": 8064,
+            "internal_candidate_pairs": 2558,
+            "same_split_pairs": 2553,
+            "cross_split_pairs": 5,
+            "train_test_pairs": 5,
+            "train_valid_pairs": 0,
+            "valid_test_pairs": 0,
+            "cross_dataset_pairs_involved": 0
+        }
+    },
+    "totals": {
+        "total_images": 10953,
+        "exact_duplicate_groups": 0,
+        "exact_duplicate_pairs": 0,
+        "near_duplicate_pairs": 4413,
+        "total_candidate_pairs": 4413,
+        "unique_candidate_images": 3625,
+        "potential_leakage_pairs": 848,
+        "unique_potential_leakage_images": 1126,
+        "same_split_pairs": 3565,
+        "cross_split_pairs": 848,
+        "cross_dataset_pairs": 0,
+        "candidate_groups": 1060,
+        "potential_leakage_groups": 317,
+        "largest_candidate_group": 50
+    },
+    "priority_distribution": {
+        "P0_CRITICAL": 0,
+        "P1_HIGH": 225,
+        "P2_HIGH": 556,
+        "P3_MEDIUM": 67,
+        "P4_LOW": 3565
+    },
+    "relationship_distribution": {
+        "same_split": 3565,
+        "cross_split": 848,
+        "cross_dataset_same_split": 0,
+        "cross_dataset_cross_split": 0
+    },
+    "split_combination_distribution": {
+        "train-train": 2680,
+        "train-valid": 556,
+        "train-test": 225,
+        "valid-valid": 557,
+        "valid-test": 67,
+        "test-test": 328
+    },
+    "dataset_pair_distribution": {
+        "dataset1|dataset1": 1855,
+        "dataset2|dataset2": 2558
+    },
+    "manual_review": {
+        "total_pending_pairs": 4413,
+        "priority_review_pairs": 848,
+        "confirmed_duplicates": 0,
+        "rejected_candidates": 0,
+        "uncertain_candidates": 0,
+        "status": "PENDING"
+    },
+    "analysis_status": "COMPLETED",
+    "validation_status": "REVIEW_REQUIRED",
+    "dataset_modified": false,
+    "duplicates_removed": 0,
+    "limitations": [
+        "Near-duplicate candidates require manual visual verification.",
+        "Connected components do not prove transitive visual duplication.",
+        "Priority indicates evaluation risk, not duplication probability.",
+        "No images or annotations are removed."
+    ]
+}
