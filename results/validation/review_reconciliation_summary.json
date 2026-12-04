@@ -1,0 +1,62 @@
+{
+    "stage": "M5.5.2",
+    "operation": "review_decision_reconciliation",
+    "mode": "apply",
+    "queue_sha256": "af11a4e85bbcdb44e78ed53dda9924055f28a00cf13a5a5785172b4bbdf05ee7",
+    "hash_index_sha256": "7e7f063cf05868edb9a7bf5619ffce5070380d8ef039329a2f5f036f24b37ca5",
+    "total_candidate_pairs": 4441,
+    "previous_decisions": 2,
+    "retained_decisions": 2,
+    "excluded_decisions": 0,
+    "integrity_errors": 0,
+    "excluded_decision_details": [],
+    "priority_progress": {
+        "P0_CRITICAL": {
+            "total": 0,
+            "confirmed": 0,
+            "rejected": 0,
+            "uncertain": 0,
+            "pending": 0
+        },
+        "P1_HIGH": {
+            "total": 231,
+            "confirmed": 2,
+            "rejected": 0,
+            "uncertain": 0,
+            "pending": 229
+        },
+        "P2_HIGH": {
+            "total": 562,
+            "confirmed": 0,
+            "rejected": 0,
+            "uncertain": 0,
+            "pending": 562
+        },
+        "P3_MEDIUM": {
+            "total": 68,
+            "confirmed": 0,
+            "rejected": 0,
+            "uncertain": 0,
+            "pending": 68
+        },
+        "P4_LOW": {
+            "total": 3580,
+            "confirmed": 0,
+            "rejected": 0,
+            "uncertain": 0,
+            "pending": 3580
+        }
+    },
+    "potential_leakage_review": {
+        "total": 861,
+        "reviewed": 2,
+        "pending": 859,
+        "uncertain": 0,
+        "resolved": 2
+    },
+    "decisions_file_updated": true,
+    "backup_path": "data\\annotation\\review_backups\\leakage_review_decisions_20261204T085259500818Z.csv",
+    "dataset_modified": false,
+    "label_hash_history_verified": false,
+    "reconciliation_status": "COMPLETED"
+}
