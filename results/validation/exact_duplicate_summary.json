@@ -4,7 +4,8 @@
     "hash_algorithm": "SHA-256",
     "requested_datasets": [
         "dataset1",
-        "dataset2"
+        "dataset2",
+        "dataset3"
     ],
     "datasets": {
         "dataset1": {
@@ -36,12 +37,27 @@
                 "valid": 1337,
                 "test": 647
             }
+        },
+        "dataset3": {
+            "total_images": 352,
+            "unique_sha256_hashes": 352,
+            "duplicate_groups_involved": 0,
+            "images_in_duplicate_groups": 0,
+            "redundant_images_within_dataset": 0,
+            "same_split_duplicate_groups": 0,
+            "cross_split_duplicate_groups": 0,
+            "cross_dataset_duplicate_groups": 0,
+            "splits": {
+                "train": 222,
+                "valid": 56,
+                "test": 74
+            }
         }
     },
     "totals": {
-        "datasets_scanned": 2,
-        "total_images": 10953,
-        "unique_sha256_hashes": 10953,
+        "datasets_scanned": 3,
+        "total_images": 11305,
+        "unique_sha256_hashes": 11305,
         "duplicate_hash_groups": 0,
         "images_in_duplicate_groups": 0,
         "redundant_images": 0,
