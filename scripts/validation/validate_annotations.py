@@ -37,6 +37,62 @@ def relative_path(path):
     return path.relative_to(PROJECT_ROOT).as_posix()
 
 
+def normalize_class_counts(counts):
+    """
+    Normalize class statistics from either class-name
+    keys or class-ID keys into canonical class names.
+    """
+
+    if not isinstance(counts, dict):
+        raise ValueError(
+            "Class counts must be a dictionary."
+        )
+
+    aliases = {
+        "0": "Unripe",
+        "1": "Ripe",
+        0: "Unripe",
+        1: "Ripe",
+        "Unripe": "Unripe",
+        "Ripe": "Ripe",
+    }
+
+    normalized = {}
+
+    for key, count in counts.items():
+
+        if key not in aliases:
+            raise ValueError(
+                f"Unknown class count key: {key}"
+            )
+
+        class_name = aliases[key]
+
+        if class_name in normalized:
+            raise ValueError(
+                f"Duplicate class count key: {class_name}"
+            )
+
+        if type(count) is not int or count < 0:
+            raise ValueError(
+                f"Invalid count for {class_name}: {count}"
+            )
+
+        normalized[class_name] = count
+
+    expected_classes = set(TARGET_CLASSES.values())
+
+    if set(normalized) != expected_classes:
+        raise ValueError(
+            "Incomplete target class statistics."
+        )
+
+    return {
+        name: normalized[name]
+        for name in TARGET_CLASSES.values()
+    }
+
+
 def collect_files(directory, extensions):
     if not directory.is_dir():
         raise FileNotFoundError(
@@ -46,6 +102,7 @@ def collect_files(directory, extensions):
     files = {}
 
     for path in sorted(directory.iterdir()):
+
         if not path.is_file():
             continue
 
@@ -76,7 +133,49 @@ def load_preprocessing_report(dataset_name):
     with report_path.open(
         "r", encoding="utf-8"
     ) as file:
-        return json.load(file)
+        report = json.load(file)
+
+    if report.get("dataset") != dataset_name:
+        raise ValueError(
+            "Preprocessing report dataset mismatch."
+        )
+
+    sections = [
+        report["splits"][split]
+        for split in SPLITS
+    ]
+
+    sections.append(report["totals"])
+
+    for section in sections:
+
+        section["target_class_counts"] = (
+            normalize_class_counts(
+                section["target_class_counts"]
+            )
+        )
+
+        for field in (
+            "retained_images",
+            "retained_objects",
+        ):
+            if (
+                type(section[field]) is not int
+                or section[field] <= 0
+            ):
+                raise ValueError(
+                    f"Invalid preprocessing count: {field}"
+                )
+
+        if sum(
+            section["target_class_counts"].values()
+        ) != section["retained_objects"]:
+            raise ValueError(
+                "Preprocessing class counts do not match "
+                "retained object count."
+            )
+
+    return report
 
 
 def validate_label(label_path):
@@ -102,7 +201,9 @@ def validate_label(label_path):
             "duplicate_boxes": [],
         }
 
-    for line_number, line in enumerate(lines, start=1):
+    for line_number, line in enumerate(
+        lines, start=1
+    ):
 
         if not line.strip():
             continue
@@ -234,6 +335,7 @@ def validate_split(
             )
 
     for label_path in labels.values():
+
         result = validate_label(label_path)
 
         total_annotation_rows += result[
@@ -257,6 +359,7 @@ def validate_split(
                 "file": relative_path(label_path),
                 "errors": result["errors"],
             })
+
         else:
             valid_labels += 1
 
@@ -362,6 +465,7 @@ def validate_split(
 
 
 def validate_dataset(dataset_name):
+
     print("\n" + "=" * 65)
     print(f"VALIDATING {dataset_name.upper()}")
     print("=" * 65)
@@ -375,6 +479,7 @@ def validate_dataset(dataset_name):
     split_results = {}
 
     for split in SPLITS:
+
         split_results[split] = validate_split(
             dataset_root=dataset_root,
             split=split,
@@ -471,6 +576,7 @@ def validate_dataset(dataset_name):
 
 
 def main():
+
     parser = argparse.ArgumentParser(
         description=(
             "Validate processed images "
@@ -482,7 +588,7 @@ def main():
         "--datasets",
         nargs="+",
         choices=DATASETS,
-        default=["dataset1", "dataset2"],
+        default=list(DATASETS),
         help="Datasets to validate.",
     )
 
@@ -500,10 +606,16 @@ def main():
     execution_errors = {}
 
     for name in dataset_names:
+
         try:
             results[name] = validate_dataset(name)
 
-        except (OSError, ValueError, KeyError, TypeError) as error:
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            TypeError,
+        ) as error:
             execution_errors[name] = str(error)
             print(f"\nERROR [{name}]: {error}")
 
