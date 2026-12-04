@@ -3,7 +3,8 @@
     "validation_type": "leakage_analysis_and_prioritization",
     "requested_datasets": [
         "dataset1",
-        "dataset2"
+        "dataset2",
+        "dataset3"
     ],
     "hamming_threshold": 8,
     "datasets": {
@@ -26,52 +27,63 @@
             "train_valid_pairs": 0,
             "valid_test_pairs": 0,
             "cross_dataset_pairs_involved": 0
+        },
+        "dataset3": {
+            "total_images": 352,
+            "internal_candidate_pairs": 28,
+            "same_split_pairs": 15,
+            "cross_split_pairs": 13,
+            "train_test_pairs": 6,
+            "train_valid_pairs": 6,
+            "valid_test_pairs": 1,
+            "cross_dataset_pairs_involved": 0
         }
     },
     "totals": {
-        "total_images": 10953,
+        "total_images": 11305,
         "exact_duplicate_groups": 0,
         "exact_duplicate_pairs": 0,
-        "near_duplicate_pairs": 4413,
-        "total_candidate_pairs": 4413,
-        "unique_candidate_images": 3625,
-        "potential_leakage_pairs": 848,
-        "unique_potential_leakage_images": 1126,
-        "same_split_pairs": 3565,
-        "cross_split_pairs": 848,
+        "near_duplicate_pairs": 4441,
+        "total_candidate_pairs": 4441,
+        "unique_candidate_images": 3670,
+        "potential_leakage_pairs": 861,
+        "unique_potential_leakage_images": 1150,
+        "same_split_pairs": 3580,
+        "cross_split_pairs": 861,
         "cross_dataset_pairs": 0,
-        "candidate_groups": 1060,
-        "potential_leakage_groups": 317,
+        "candidate_groups": 1080,
+        "potential_leakage_groups": 327,
         "largest_candidate_group": 50
     },
     "priority_distribution": {
         "P0_CRITICAL": 0,
-        "P1_HIGH": 225,
-        "P2_HIGH": 556,
-        "P3_MEDIUM": 67,
-        "P4_LOW": 3565
+        "P1_HIGH": 231,
+        "P2_HIGH": 562,
+        "P3_MEDIUM": 68,
+        "P4_LOW": 3580
     },
     "relationship_distribution": {
-        "same_split": 3565,
-        "cross_split": 848,
+        "same_split": 3580,
+        "cross_split": 861,
         "cross_dataset_same_split": 0,
         "cross_dataset_cross_split": 0
     },
     "split_combination_distribution": {
-        "train-train": 2680,
-        "train-valid": 556,
-        "train-test": 225,
-        "valid-valid": 557,
-        "valid-test": 67,
-        "test-test": 328
+        "train-train": 2690,
+        "train-valid": 562,
+        "train-test": 231,
+        "valid-valid": 560,
+        "valid-test": 68,
+        "test-test": 330
     },
     "dataset_pair_distribution": {
         "dataset1|dataset1": 1855,
-        "dataset2|dataset2": 2558
+        "dataset2|dataset2": 2558,
+        "dataset3|dataset3": 28
     },
     "manual_review": {
-        "total_pending_pairs": 4413,
-        "priority_review_pairs": 848,
+        "total_pending_pairs": 4441,
+        "priority_review_pairs": 861,
         "confirmed_duplicates": 0,
         "rejected_candidates": 0,
         "uncertain_candidates": 0,
