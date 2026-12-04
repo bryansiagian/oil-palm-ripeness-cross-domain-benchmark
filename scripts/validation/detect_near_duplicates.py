@@ -6,10 +6,11 @@ import json
 from collections import Counter
 from itertools import combinations
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from time import perf_counter
 
 import imagehash
-from PIL import Image, ImageOps
+from PIL import Image
 
 from scripts.preprocessing.common import IMAGE_EXTENSIONS
 
@@ -27,12 +28,24 @@ REPORT_ROOT = (
 )
 
 DATASETS = ("dataset1", "dataset2", "dataset3")
-
 SPLITS = ("train", "valid", "test")
 
 HASH_SIZE = 8
 HASH_BITS = HASH_SIZE * HASH_SIZE
+HIGHFREQ_FACTOR = 4
 DEFAULT_THRESHOLD = 8
+
+EXIF_ORIENTATION_TAG = 274
+
+EXIF_TRANSFORMATIONS = {
+    2: Image.Transpose.FLIP_LEFT_RIGHT,
+    3: Image.Transpose.ROTATE_180,
+    4: Image.Transpose.FLIP_TOP_BOTTOM,
+    5: Image.Transpose.TRANSPOSE,
+    6: Image.Transpose.ROTATE_270,
+    7: Image.Transpose.TRANSVERSE,
+    8: Image.Transpose.ROTATE_90,
+}
 
 HASH_REPORT_PATH = (
     REPORT_ROOT / "perceptual_hashes.csv"
@@ -164,36 +177,91 @@ def collect_images(directory):
     return images
 
 
+def normalize_image_orientation(source):
+    """
+    Apply the EXIF orientation directly to image pixels.
+
+    This avoids serializing EXIF metadata, which can fail
+    for images containing malformed TIFF rational values.
+
+    The original image file is never modified.
+    """
+
+    exif = source.getexif()
+
+    orientation = exif.get(
+        EXIF_ORIENTATION_TAG,
+        1,
+    )
+
+    if (
+        type(orientation) is not int
+        or orientation not in range(1, 9)
+    ):
+        raise ValueError(
+            f"Invalid EXIF orientation: {orientation}"
+        )
+
+    transformation = EXIF_TRANSFORMATIONS.get(
+        orientation
+    )
+
+    if transformation is not None:
+        image = source.transpose(
+            transformation
+        )
+    else:
+        image = source.copy()
+
+    rgb_image = image.convert("RGB")
+
+    return rgb_image, orientation
+
+
 def calculate_phash(image_path):
     """Calculate a 64-bit perceptual hash."""
 
-    with Image.open(image_path) as source:
+    try:
+        with Image.open(image_path) as source:
 
-        image = ImageOps.exif_transpose(source)
-
-        image = image.convert("RGB")
-
-        width, height = image.size
-
-        if width <= 0 or height <= 0:
-            raise ValueError(
-                f"Invalid image dimensions: "
-                f"{image_path}"
+            image, orientation = (
+                normalize_image_orientation(source)
             )
 
-        perceptual_hash = imagehash.phash(
-            image,
-            hash_size=HASH_SIZE,
-            highfreq_factor=4,
-        )
+            width, height = image.size
 
-    hash_string = str(perceptual_hash)
+            if width <= 0 or height <= 0:
+                raise ValueError(
+                    f"Invalid image dimensions: "
+                    f"{image_path}"
+                )
+
+            perceptual_hash = imagehash.phash(
+                image,
+                hash_size=HASH_SIZE,
+                highfreq_factor=HIGHFREQ_FACTOR,
+            )
+
+            hash_string = str(perceptual_hash)
+
+    except Exception as error:
+        raise ValueError(
+            f"Cannot calculate perceptual hash for "
+            f"{image_path}: {error}"
+        ) from error
+
+    if len(hash_string) != HASH_BITS // 4:
+        raise ValueError(
+            f"Unexpected perceptual hash length: "
+            f"{image_path}"
+        )
 
     return {
         "width": width,
         "height": height,
         "phash": hash_string,
         "phash_int": int(hash_string, 16),
+        "exif_orientation": orientation,
     }
 
 
@@ -273,6 +341,16 @@ def scan_split(
                 f"    Images hashed: "
                 f"{index}/{len(images)}"
             )
+
+    orientation_counts = Counter(
+        record["exif_orientation"]
+        for record in records
+    )
+
+    print(
+        "    EXIF orientations:",
+        dict(sorted(orientation_counts.items())),
+    )
 
     return records
 
@@ -366,10 +444,10 @@ def classify_relationship(record_a, record_b):
     return "cross_dataset_cross_split"
 
 
-def save_hashes(records):
+def save_hashes(records, output_path):
     """Save perceptual hashes for reproducibility."""
 
-    with HASH_REPORT_PATH.open(
+    with output_path.open(
         "w",
         encoding="utf-8",
         newline="",
@@ -385,7 +463,11 @@ def save_hashes(records):
         writer.writerows(records)
 
 
-def compare_hashes(records, threshold):
+def compare_hashes(
+    records,
+    threshold,
+    output_path,
+):
     """Compare all unordered image pairs."""
 
     total_images = len(records)
@@ -410,10 +492,10 @@ def compare_hashes(records, threshold):
     print("=" * 65)
 
     print(f"Total images         : {total_images}")
-    print(f"Possible pairs       : {total_possible_pairs}")
+    print(f"Possible pairs       : {total_possible_pairs:,}")
     print(f"Hamming threshold    : {threshold}")
 
-    with PAIR_REPORT_PATH.open(
+    with output_path.open(
         "w",
         encoding="utf-8",
         newline="",
@@ -543,8 +625,27 @@ def compare_hashes(records, threshold):
         relationship_counts.values()
     ) != candidate_count:
         raise ValueError(
-            "Candidate accounting mismatch."
+            "Candidate relationship accounting mismatch."
         )
+
+    if sum(
+        similarity_counts.values()
+    ) != candidate_count:
+        raise ValueError(
+            "Candidate similarity accounting mismatch."
+        )
+
+    if sum(
+        distance_counts.values()
+    ) != candidate_count:
+        raise ValueError(
+            "Candidate distance accounting mismatch."
+        )
+
+    print(
+        f"  Compared: {comparisons:,}/"
+        f"{total_possible_pairs:,} (100.00%)"
+    )
 
     return {
         "total_possible_pairs": (
@@ -642,6 +743,11 @@ def build_summary(
             for record in dataset_records
         }
 
+        orientation_counts = Counter(
+            record["exif_orientation"]
+            for record in dataset_records
+        )
+
         dataset_statistics[dataset_name] = {
             "total_images": len(dataset_records),
             "unique_perceptual_hashes": (
@@ -651,6 +757,17 @@ def build_summary(
                 split: split_counts[split]
                 for split in SPLITS
             },
+            "exif_orientation_distribution": {
+                str(key): count
+                for key, count
+                in sorted(
+                    orientation_counts.items()
+                )
+            },
+            "orientation_corrected_images": sum(
+                record["exif_orientation"] != 1
+                for record in dataset_records
+            ),
         }
 
     relationship_counts = comparison_result[
@@ -679,6 +796,10 @@ def build_summary(
         "hash_algorithm": "pHash",
         "hash_size": HASH_SIZE,
         "hash_bits": HASH_BITS,
+        "highfreq_factor": HIGHFREQ_FACTOR,
+        "orientation_policy": (
+            "manual_exif_pixel_transformation"
+        ),
         "distance_metric": "Hamming distance",
         "hamming_threshold": threshold,
         "requested_datasets": dataset_names,
@@ -690,6 +811,10 @@ def build_summary(
                 record["phash"]
                 for record in records
             }),
+            "orientation_corrected_images": sum(
+                record["exif_orientation"] != 1
+                for record in records
+            ),
             **comparison_result,
             "potential_leakage_candidate_pairs": (
                 potential_leakage_pairs
@@ -722,6 +847,10 @@ def build_summary(
             (
                 "The threshold is a screening "
                 "parameter, not a universal standard."
+            ),
+            (
+                "EXIF normalization corrects metadata-based "
+                "orientation but is not rotation-invariant."
             ),
             (
                 "Cropping, rotation, and major visual "
@@ -764,6 +893,11 @@ def print_summary(summary):
             f"{statistics['unique_perceptual_hashes']}"
         )
 
+        print(
+            f"  EXIF corrected     : "
+            f"{statistics['orientation_corrected_images']}"
+        )
+
     print("\n" + "-" * 65)
 
     print(
@@ -779,6 +913,11 @@ def print_summary(summary):
     print(
         f"Unique pHashes           : "
         f"{totals['unique_perceptual_hashes']}"
+    )
+
+    print(
+        f"EXIF corrected images    : "
+        f"{totals['orientation_corrected_images']}"
     )
 
     print(
@@ -888,7 +1027,7 @@ def main():
         "--datasets",
         nargs="+",
         choices=DATASETS,
-        default=["dataset1", "dataset2"],
+        default=list(DATASETS),
         help="Datasets to scan.",
     )
 
@@ -912,6 +1051,7 @@ def main():
     print("=" * 65)
     print("M5.4 - NEAR-DUPLICATE DETECTION")
     print("Hash algorithm: pHash (64-bit)")
+    print("Orientation policy: Safe manual EXIF")
     print(f"Hamming threshold: {args.threshold}")
     print("=" * 65)
 
@@ -930,32 +1070,80 @@ def main():
                 scan_dataset(dataset_name)
             )
 
-        save_hashes(records)
+        unique_paths = {
+            record["image_path"]
+            for record in records
+        }
 
-        comparison_result = compare_hashes(
-            records,
-            args.threshold,
-        )
+        if len(unique_paths) != len(records):
+            raise ValueError(
+                "Duplicate image paths detected."
+            )
 
-        elapsed_seconds = (
-            perf_counter() - start_time
-        )
+        with TemporaryDirectory(
+            prefix="near_duplicate_scan_",
+            dir=REPORT_ROOT,
+        ) as temporary:
 
-        summary = build_summary(
-            dataset_names=dataset_names,
-            records=records,
-            comparison_result=comparison_result,
-            threshold=args.threshold,
-            elapsed_seconds=elapsed_seconds,
-        )
+            temporary_root = Path(temporary)
 
-        SUMMARY_PATH.write_text(
-            json.dumps(
-                summary,
-                indent=4,
-            ) + "\n",
-            encoding="utf-8",
-        )
+            staged_hash_report = (
+                temporary_root
+                / HASH_REPORT_PATH.name
+            )
+
+            staged_pair_report = (
+                temporary_root
+                / PAIR_REPORT_PATH.name
+            )
+
+            staged_summary = (
+                temporary_root
+                / SUMMARY_PATH.name
+            )
+
+            save_hashes(
+                records,
+                staged_hash_report,
+            )
+
+            comparison_result = compare_hashes(
+                records,
+                args.threshold,
+                staged_pair_report,
+            )
+
+            elapsed_seconds = (
+                perf_counter() - start_time
+            )
+
+            summary = build_summary(
+                dataset_names=dataset_names,
+                records=records,
+                comparison_result=comparison_result,
+                threshold=args.threshold,
+                elapsed_seconds=elapsed_seconds,
+            )
+
+            staged_summary.write_text(
+                json.dumps(
+                    summary,
+                    indent=4,
+                ) + "\n",
+                encoding="utf-8",
+            )
+
+            staged_hash_report.replace(
+                HASH_REPORT_PATH
+            )
+
+            staged_pair_report.replace(
+                PAIR_REPORT_PATH
+            )
+
+            staged_summary.replace(
+                SUMMARY_PATH
+            )
 
         print_summary(summary)
 
@@ -964,6 +1152,7 @@ def main():
         ValueError,
         KeyError,
         TypeError,
+        RuntimeError,
     ) as error:
 
         print(f"\nERROR: {error}")
