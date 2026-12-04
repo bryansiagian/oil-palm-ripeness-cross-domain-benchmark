@@ -1,0 +1,31 @@
+{
+    "dataset": "dataset3",
+    "random_seed": 42,
+    "pilot_images_per_class": 5,
+    "total_images": 354,
+    "target_classes": {
+        "0": "Unripe",
+        "1": "Ripe"
+    },
+    "tasks": {
+        "D3-Train-Pilot": {
+            "images": 10,
+            "Unripe": 5,
+            "Ripe": 5
+        },
+        "D3-Train-Main": {
+            "images": 270,
+            "Unripe": 118,
+            "Ripe": 152
+        },
+        "D3-Test": {
+            "images": 74,
+            "Unripe": 34,
+            "Ripe": 40
+        }
+    },
+    "original_test_split_preserved": true,
+    "duplicate_images_across_tasks": 0,
+    "bounding_box_annotation_status": "Pending",
+    "preparation_status": "Completed"
+}
