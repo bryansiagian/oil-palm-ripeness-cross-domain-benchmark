@@ -1,128 +1,72 @@
 
 # Dataset Setup Guide
 
-This repository does not redistribute the original datasets.
-Download each dataset from its official source and store it
-locally under `data/raw/`.
+This repository does not redistribute the original
+datasets or complete annotation collections.
+
+Download the datasets from their official sources
+and store them locally under `data/raw/`.
 
 ## 1. Directory Structure
 
-The recommended project directory structure is:
-
 ```text
-oil-palm-ripeness-cross-domain-benchmark/
-├── configs/
-│   ├── dataset1.yaml
-│   └── class_mapping.yaml
-├── data/
-│   ├── raw/
-│   │   ├── dataset1/
-│   │   │   ├── train/
-│   │   │   ├── valid/
-│   │   │   └── test/
-│   │   ├── dataset2/
-│   │   │   └── yolov8/
-│   │   │       ├── data.yaml
-│   │   │       ├── train/
-│   │   │       │   ├── images/
-│   │   │       │   └── labels/
-│   │   │       ├── valid/
-│   │   │       │   ├── images/
-│   │   │       │   └── labels/
-│   │   │       └── test/
-│   │   │           ├── images/
-│   │   │           └── labels/
-│   │   └── dataset3/
-│   │       ├── FFBtrain/
-│   │       └── FFBtest/
-│   └── processed/
-│       ├── dataset1/
-│       │   ├── data.yaml
-│       │   ├── train/
-│       │   │   ├── images/
-│       │   │   └── labels/
-│       │   ├── valid/
-│       │   │   ├── images/
-│       │   │   └── labels/
-│       │   └── test/
-│       │       ├── images/
-│       │       └── labels/
-│       └── dataset2/
-│           ├── data.yaml
-│           ├── train/
-│           │   ├── images/
-│           │   └── labels/
-│           ├── valid/
-│           │   ├── images/
-│           │   └── labels/
-│           └── test/
-│               ├── images/
-│               └── labels/
-├── docs/
-│   ├── dataset_setup.md
-│   ├── dataset2_audit.md
-│   ├── dataset3_audit.md
-│   ├── class_harmonization.md
-│   └── preprocessing_report.md
-├── results/
-│   ├── preprocessing/
-│   │   ├── dataset1_summary.json
-│   │   └── dataset2_summary.json
-│   └── visualizations/
-│       ├── dataset1/
-│       ├── dataset2/
-│       └── dataset3/
-├── scripts/
-│   ├── audit_dataset1.py
-│   ├── audit_dataset2.py
-│   ├── audit_dataset3.py
-│   ├── validate_dataset2.py
-│   ├── visualize_dataset1.py
-│   ├── visualize_dataset3.py
-│   └── preprocessing/
-│       ├── __init__.py
-│       ├── common.py
-│       ├── preprocess_dataset1.py
-│       └── preprocess_dataset2.py
-├── .gitignore
-└── README.md
+data/
+├── raw/
+│   ├── dataset1/
+│   │   ├── train/
+│   │   ├── valid/
+│   │   └── test/
+│   ├── dataset2/
+│   │   └── yolov8/
+│   │       ├── data.yaml
+│   │       ├── train/
+│   │       ├── valid/
+│   │       └── test/
+│   └── dataset3/
+│       ├── FFBtrain/
+│       └── FFBtest/
+├── annotation/
+│   └── dataset3/
+│       ├── train/
+│       ├── test/
+│       ├── tasks/
+│       ├── exports/
+│       ├── integrated/
+│       ├── integrated_v4/
+│       └── split_prepared/
+└── processed/
+    ├── dataset1/
+    ├── dataset2/
+    └── dataset3/
 ```
-
-The `data/processed/` directory contains harmonized
-datasets and will also store experimental datasets.
-
-Dataset 1 and Dataset 2 preprocessing outputs are
-available under `data/processed/dataset1/` and
-`data/processed/dataset2/`, respectively, after running
-the preprocessing scripts.
 
 Original dataset files must remain unchanged.
 
-## 2. Dataset 1 — South Kalimantan Palm Oil Mill (2023)
+All generated dataset files are stored separately
+from the original raw data.
+
+## 2. Dataset 1 — South Kalimantan Palm Oil Mill
 
 ### 2.1. Dataset Source
 
-- Publication: [Annotated Datasets of Oil Palm Fruit Bunch Piles for Ripeness Grading Using Deep Learning](https://www.nature.com/articles/s41597-023-01958-x)
+- Publication: [Scientific Data (2023)](https://www.nature.com/articles/s41597-023-01958-x)
 - Data repository: [Science Data Bank](https://doi.org/10.57760/sciencedb.j00001.00713)
-- Domain: Palm oil mill
 - Country: Indonesia
+- Domain: Palm oil mill
 - Annotation format: YOLO object detection
 
 ### 2.2. Download and Extraction
 
-Download the following archives from the data repository:
+Download the following archives:
 
-- `train_rev2.zip`
-- `valid_rev2.zip`
-- `test_rev2.zip`
+- train_rev2.zip
+- valid_rev2.zip
+- test_rev2.zip
 
-Extract each archive and copy the inner `train`, `valid`,
-and `test` directories into `data/raw/dataset1/`.
+Extract the inner train, valid, and test directories
+into `data/raw/dataset1/`.
 
-Do not include the outer `train_rev2`, `valid_rev2`,
-or `test_rev2` directories.
-
-The expected directory structure is:
+Do not include the outer archive directory names.
 
 ```text
 data/raw/dataset1/
@@ -140,28 +84,13 @@ data/raw/dataset1/
     └── ...
 ```
 
-Image files and their corresponding annotation files
-are stored in the same directory.
+Images and corresponding annotation files are
+stored in the same directory.
 
-### 2.3. Annotation Format
-
-Each annotation line follows the YOLO detection format:
-
-```text
-<class_id> <x_center> <y_center> <width> <height>
-```
-
-Bounding-box coordinates are normalized relative to
-the image dimensions.
-
-Each valid annotation line represents one annotated
-object. A single image may contain multiple objects
-from different classes.
-
-### 2.4. Original Class Mapping
+### 2.3. Original Class Mapping
 
 | Class ID | Class Name |
-| ---: | --- |
+|---:|---|
 | 0 | Empty Bunch |
 | 1 | Under-ripe |
 | 2 | Abnormal FFB |
@@ -169,67 +98,49 @@ from different classes.
 | 4 | Unripe |
 | 5 | Over Ripe |
 
-The provisional class mapping is documented in
-[`configs/dataset1.yaml`](../configs/dataset1.yaml).
+The provisional mapping is documented in
+[Dataset 1 Configuration](../configs/dataset1.yaml).
 
-The mapping was established through object distribution
-and visual inspection. Further confirmation against
-the original class definitions is recommended.
+Further confirmation against the original class
+definitions is recommended.
 
-### 2.5. Initial Audit Results
+### 2.4. Initial Audit Results
 
-| Split | Images | Label Files | Annotated Objects |
-| --- | ---: | ---: | ---: |
-| Train | 2,908 | 2,908 | 10,140 |
-| Validation | 835 | 835 | 3,008 |
-| Test | 417 | 417 | 1,410 |
-| **Total** | **4,160** | **4,160** | **14,558** |
+| Split | Images | Labels | Objects |
+|---|---:|---:|---:|
+| Train | 2908 | 2908 | 10140 |
+| Valid | 835 | 835 | 3008 |
+| Test | 417 | 417 | 1410 |
+| Total | 4160 | 4160 | 14558 |
 
-The original publication reports 14,559 objects,
-whereas the local audit counts 14,558 objects.
+The original publication reports 14559 objects,
+while the local audit identifies 14558.
 
-This one-object discrepancy remains unresolved.
+The one-object difference remains unresolved.
 
-Image integrity and annotation validity checks were
-performed during preprocessing.
-
-Additional duplicate and leakage checks are required
-before final model training.
-
-### 2.6. Reproduce the Audit
-
-Run the following commands from the repository root:
+### 2.5. Reproduce the Audit
 
 ```bash
 python scripts/audit_dataset1.py
 python scripts/visualize_dataset1.py
 ```
 
-Visualization results are stored under:
-
-```text
-results/visualizations/dataset1/
-```
-
-## 3. Dataset 2 — Central Kalimantan Plantation (2025)
+## 3. Dataset 2 — Central Kalimantan Plantation
 
 ### 3.1. Dataset Source
 
 - Publication: [Scientific Data (2025)](https://doi.org/10.1038/s41597-025-05227-x)
 - Data repository: [Science Data Bank](https://doi.org/10.57760/SCIENCEDB.12647)
-- Domain: Oil palm plantation
 - Country: Indonesia
+- Domain: Oil palm plantation
 - Annotation format: YOLO object detection
 
 ### 3.2. Download and Extraction
 
-Download the `preprocessed-ffb.zip` archive from
-the data repository.
+Download the `preprocessed-ffb.zip` archive.
 
-Extract the archive and place its YOLOv8 dataset
-under `data/raw/dataset2/yolov8/`.
-
-The expected directory structure is:
+Extract the YOLOv8 dataset under
+`data/raw/dataset2/yolov8/`.
 
 ```text
 data/raw/dataset2/yolov8/
@@ -245,19 +156,13 @@ data/raw/dataset2/yolov8/
     └── labels/
 ```
 
-Unlike Dataset 1, images and annotation files
-are stored in separate directories.
-
-Each image must have a corresponding `.txt`
-annotation file with the same filename stem.
+Each image must have a corresponding annotation
+file with the same filename stem.
 
 ### 3.3. Original Class Mapping
 
-The original class mapping is provided by the
-dataset's `data.yaml` file.
-
 | Class ID | Class Name |
-| ---: | --- |
+|---:|---|
 | 0 | Abnormal |
 | 1 | Flower |
 | 2 | Ripe |
@@ -266,68 +171,48 @@ dataset's `data.yaml` file.
 
 ### 3.4. Initial Audit Results
 
-| Split | Images | Label Files | Annotated Objects |
-| --- | ---: | ---: | ---: |
-| Train | 10,221 | 10,221 | 17,188 |
-| Validation | 1,583 | 1,583 | 3,106 |
-| Test | 765 | 765 | 1,531 |
-| **Total** | **12,569** | **12,569** | **21,825** |
+| Split | Images | Labels | Objects |
+|---|---:|---:|---:|
+| Train | 10221 | 10221 | 17188 |
+| Valid | 1583 | 1583 | 3106 |
+| Test | 765 | 765 | 1531 |
+| Total | 12569 | 12569 | 21825 |
 
-The initial audit reported:
+The initial integrity audit reported zero corrupted
+images, zero exact duplicate groups, and zero
+exact cross-split duplicate groups.
 
-- Zero annotation-format warnings.
-- Zero corrupted images.
-- Zero exact duplicate image groups.
-- Zero exact duplicate groups across dataset splits.
+These findings do not exclude visually similar
+images or correlated capture sequences.
 
-However, exact duplicate detection using SHA-256
-does not identify near-duplicate images, correlated
-video frames, or visually similar augmentations.
+The difference of 1934 images between the local
+archive and previously reported counts remains unresolved.
 
-The difference of 1,934 images between the local
-archive and the previously reported dataset count
-also remains unresolved.
-
-See the [Dataset 2 Audit Report](dataset2_audit.md)
-for detailed findings and limitations.
+See the [Dataset 2 Audit Report](dataset2_audit.md).
 
 ### 3.5. Reproduce the Audit
-
-Run the following commands from the repository root:
 
 ```bash
 python scripts/audit_dataset2.py
 python scripts/validate_dataset2.py
 ```
 
-Visualization results are stored under:
-
-```text
-results/visualizations/dataset2/
-```
-
-## 4. Dataset 3 — Malaysia Outdoor Oil Palm Dataset (2024)
+## 4. Dataset 3 — Malaysia Outdoor Plantation
 
 ### 4.1. Dataset Source
 
 - Publication: Data in Brief (2024)
 - Data repository: [Zenodo](https://zenodo.org/records/11114885)
-- Domain: Outdoor oil palm plantation
 - Country: Malaysia
-- Annotation format: Image classification
+- Domain: Outdoor oil palm plantation
+- Original annotation format: Image classification
+- Processed annotation format: YOLO object detection
 
 ### 4.2. Download and Extraction
 
-Download the original dataset from its data repository.
+Download the original dataset from Zenodo.
 
-The recommended dataset location is:
-
-```text
-data/raw/dataset3/
-```
-
-The original class-based directory structure
-should be preserved:
+Preserve its original class-based directory structure.
 
 ```text
 data/raw/dataset3/
@@ -345,36 +230,24 @@ data/raw/dataset3/
     └── TestUnripe/
 ```
 
-The existing Dataset 3 audit and visualization scripts
-originally reference the extracted archive directory
-at the repository root.
-
-If the dataset is placed under `data/raw/dataset3/`,
-ensure that the `DATASET_PATH` variable in both scripts
-uses the following configuration:
-
-```python
-DATASET_PATH = PROJECT_ROOT / "data" / "raw" / "dataset3"
-```
-
 ### 4.3. Original Class Distribution
 
 | Class | Train | Test | Total |
-| --- | ---: | ---: | ---: |
+|---|---:|---:|---:|
 | Damaged | 12 | 3 | 15 |
 | Empty | 9 | 3 | 12 |
 | Overripe | 60 | 14 | 74 |
 | Ripe | 160 | 41 | 201 |
 | Unripe | 130 | 34 | 164 |
-| **Total** | **371** | **95** | **466** |
+| Total | 371 | 95 | 466 |
 
-The original dataset does not provide a separate
-validation split.
+The original dataset does not contain a separate
+validation split or bounding-box annotation files.
 
 ### 4.4. Initial Audit Results
 
-| Check | Result |
-| --- | ---: |
+| Metric | Result |
+|---|---:|
 | Total images | 466 |
 | Valid images | 466 |
 | Corrupted images | 0 |
@@ -382,330 +255,301 @@ validation split.
 | Exact duplicate groups | 13 |
 | Same-split duplicate groups | 9 |
 | Cross-split duplicate groups | 4 |
-| Recommended file exclusions | 14 |
+| Recommended exact duplicate exclusions | 14 |
 
-The proposed duplicate exclusion policy retains
-452 unique images.
+### 4.5. Annotation Candidate Selection
 
-These exclusions have been documented but have
-not been physically applied to the raw dataset.
+| Stage | Remaining Images |
+|---|---:|
+| Original images | 466 |
+| After exact file duplicate exclusions | 452 |
+| After non-target class exclusions | 354 |
+| After additional pixel duplicate exclusions | 352 |
 
-### 4.5. Distribution After Proposed Duplicate Exclusions
+Two additional pixel-level duplicates were identified
+during annotation integration.
 
-| Class | Train | Test | Total |
-| --- | ---: | ---: | ---: |
-| Damaged | 12 | 3 | 15 |
-| Empty | 8 | 3 | 11 |
-| Overripe | 58 | 14 | 72 |
-| Ripe | 157 | 40 | 197 |
-| Unripe | 123 | 34 | 157 |
-| **Total** | **358** | **94** | **452** |
+| Excluded | Retained |
+|---|---|
+| d3_train_0189.jpg | d3_train_0172.jpg |
+| d3_train_0171.jpg | d3_test_0044.jpg |
 
-### 4.6. Annotation Limitations
+The cross-split duplicate was resolved by retaining
+the original testing sample.
 
-The inspected dataset contains image-level class labels
-organized through directory names.
-
-No separate bounding-box annotation files were found
-during the initial audit.
-
-Bounding-box annotations must therefore be prepared
-and validated before Dataset 3 can be included in
-object detection experiments.
-
-Image-level class labels must not be treated as
-bounding-box annotations.
-
-The number of annotated objects cannot be determined
-until bounding-box annotation is completed.
-
-See the [Dataset 3 Audit Report](dataset3_audit.md)
-for detailed findings, duplicate handling policies,
-and audit limitations.
-
-### 4.7. Reproduce the Audit
-
-Install the required audit dependencies if necessary:
-
-```bash
-python -m pip install pillow pandas
-```
-
-Ensure that the dataset paths in both scripts
-match the local extraction directory.
-
-Run:
+### 4.6. Reproduce the Audit
 
 ```bash
 python scripts/audit_dataset3.py
 python scripts/visualize_dataset3.py
 ```
 
-Visualization results are stored under:
+### 4.7. Prepare Annotation Candidates
 
-```text
-results/visualizations/dataset3/
+```bash
+python -m scripts.preprocessing.prepare_dataset3_annotation
+python -m scripts.preprocessing.prepare_dataset3_annotation_tasks
 ```
 
-## 5. Overall Dataset Summary
+The preparation pipeline creates the annotation
+manifest and annotation task directories.
 
-The following statistics describe the original
-local datasets before harmonization and preprocessing.
+```text
+data/annotation/dataset3/
+├── annotation_manifest.csv
+├── classes.txt
+├── train/
+│   ├── images/
+│   └── labels/
+├── test/
+│   ├── images/
+│   └── labels/
+└── tasks/
+    ├── D3-Train-Pilot/
+    ├── D3-Train-Main/
+    └── D3-Test/
+```
 
-| Dataset | Train Images | Validation Images | Test Images | Total Images | Annotated Objects |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Dataset 1 | 2,908 | 835 | 417 | 4,160 | 14,558 |
-| Dataset 2 | 10,221 | 1,583 | 765 | 12,569 | 21,825 |
-| Dataset 3 | 371 | N/A | 95 | 466 | N/A |
-| **Total** | **13,500** | **2,418** | **1,277** | **17,195** | **36,383*** |
+The original raw images remain unchanged.
 
-*The total annotated object count includes only
-Dataset 1 and Dataset 2.
+### 4.8. Obtain Roboflow Annotation Exports
 
-Dataset 3 object counts are unavailable because
-bounding-box annotations have not been prepared.
+Dataset 3 bounding boxes were manually annotated
+using separate Roboflow projects for the original
+training and testing partitions.
 
-## 6. Unified Class Taxonomy
+Exact reproduction requires the following exports:
 
-### 6.1. Harmonization Strategy
+| Export | Roboflow Version | Images |
+|---|---:|---:|
+| roboflow_train | 1 | 279 |
+| roboflow_test | 1 | 74 |
+| roboflow_test_v4 | 4 | 74 |
 
-The benchmark adopts a strict class intersection
-strategy across the three datasets.
+The initial testing export is required to reproduce
+the annotation revision history.
 
-Only two shared classes are retained:
+The final testing export is available at:
 
-| Target Class ID | Class Name |
-| ---: | --- |
+[Roboflow Test Version 4](https://universe.roboflow.com/bryans-workspace-0mqbi/oil-palm-ripeness-d3-test-i7ce2/dataset/4)
+
+Obtain the other exports from the project annotation
+owner, subject to the applicable access permissions.
+
+Store the extracted archives as follows:
+
+```text
+data/annotation/dataset3/exports/
+├── roboflow_train/
+│   ├── data.yaml
+│   └── train/
+│       ├── images/
+│       └── labels/
+├── roboflow_test/
+│   ├── data.yaml
+│   └── train/
+│       ├── images/
+│       └── labels/
+└── roboflow_test_v4/
+    ├── data.yaml
+    └── train/
+        ├── images/
+        └── labels/
+```
+
+The Roboflow internal split directory does not determine
+the final benchmark split assignment.
+
+Each export is assigned according to its original
+dataset partition and integration manifest.
+
+### 4.9. Integrate and Validate the Annotations
+
+```bash
+python -m scripts.preprocessing.import_dataset3_annotations
+python -m scripts.preprocessing.validate_dataset3_annotations
+python -m scripts.preprocessing.revise_dataset3_annotations
+```
+
+These scripts:
+
+- Verify image identity and orientation.
+- Remap class IDs into the benchmark taxonomy.
+- Apply documented numerical boundary corrections.
+- Exclude confirmed duplicate images.
+- Integrate the corrected testing annotation.
+- Verify image and annotation integrity.
+
+The revised annotation dataset is stored under:
+
+```text
+data/annotation/dataset3/integrated_v4/
+```
+
+### 4.10. Complete Visual Annotation Review
+
+Review the generated annotation previews
+and confirm that the required visual checks
+have been completed.
+
+Only after completing visual review, execute:
+
+```bash
+python -m scripts.preprocessing.finalize_dataset3_validation --confirm-visual-review
+```
+
+Do not use the confirmation argument to bypass
+unresolved visual annotation issues.
+
+### 4.11. Prepare Validation Split
+
+```bash
+python -m scripts.preprocessing.prepare_dataset3_validation_split
+```
+
+The original training partition is divided
+using stratified sampling with random seed 42.
+
+The original testing partition remains independent
+from the training and validation subsets.
+
+Output:
+
+```text
+data/annotation/dataset3/split_prepared/
+```
+
+### 4.12. Dataset 3 Final Distribution
+
+| Split | Images | Unripe Objects | Ripe Objects | Total Objects |
+|---|---:|---:|---:|---:|
+| Train | 222 | 103 | 128 | 231 |
+| Valid | 56 | 26 | 32 | 58 |
+| Test | 74 | 34 | 40 | 74 |
+| Total | 352 | 163 | 200 | 363 |
+
+See the [Dataset 3 Preprocessing Report](dataset3_preprocessing_report.md)
+for the complete annotation methodology.
+
+## 5. Unified Class Taxonomy
+
+The benchmark adopts a strict class intersection strategy.
+
+| Target ID | Class Name |
+|---:|---|
 | 0 | Unripe |
 | 1 | Ripe |
 
-Underripe is not merged into Unripe, and Overripe
-is not merged into Ripe.
-
-Other classes are excluded from the primary
-two-class detection benchmark.
-
-### 6.2. Dataset Class Mapping
+### Original-to-Target Mapping
 
 | Dataset | Original Class | Original ID | Target ID |
-| --- | --- | ---: | ---: |
+|---|---|---|---:|
 | Dataset 1 | Unripe | 4 | 0 |
 | Dataset 1 | Ripe | 3 | 1 |
 | Dataset 2 | Unripe | 4 | 0 |
 | Dataset 2 | Ripe | 2 | 1 |
-| Dataset 3 | Unripe | N/A | 0 |
-| Dataset 3 | Ripe | N/A | 1 |
+| Dataset 3 | Unripe | Directory label | 0 |
+| Dataset 3 | Ripe | Directory label | 1 |
 
-Dataset 3 uses directory-based class labels rather
-than numerical object detection class IDs.
+Underripe and Overripe remain excluded.
 
-The complete mapping is available in:
+See:
 
 - [Class Mapping Configuration](../configs/class_mapping.yaml)
-- [Class Harmonization Documentation](class_harmonization.md)
+- [Class Harmonization](class_harmonization.md)
 
-### 6.3. Target Object Distribution
+## 6. Preprocessing Policy
 
-| Dataset | Unripe | Ripe | Total Objects |
-| --- | ---: | ---: | ---: |
-| Dataset 1 | 2,913 | 2,973 | 5,886 |
-| Dataset 2 | 9,062 | 3,307 | 12,369 |
-| **Total** | **11,975** | **6,280** | **18,255** |
-
-These counts have been confirmed through Dataset 1
-and Dataset 2 preprocessing.
-
-Final counts may change after further annotation
-validation and leakage mitigation.
-
-For Dataset 3, the expected target image distribution
-after applying the proposed duplicate exclusions is:
-
-| Class | Train | Test | Total Images |
-| --- | ---: | ---: | ---: |
-| Unripe | 123 | 34 | 157 |
-| Ripe | 157 | 40 | 197 |
-| **Total** | **280** | **74** | **354** |
-
-These values represent image counts, not annotated
-object counts.
-
-## 7. Preprocessing Policy
-
-The following policies apply to the unified dataset:
-
-1. Preserve all original raw dataset files.
-2. Remap target classes to IDs 0 and 1.
+1. Preserve the original raw datasets.
+2. Apply the shared target class taxonomy.
 3. Remove annotations belonging to non-target classes.
-4. Retain images containing at least one target object.
-5. Exclude images without target objects.
+4. Exclude images containing no target objects.
+5. Retain images containing at least one target object.
 6. Preserve valid bounding-box coordinates.
-7. Preserve original dataset splits unless documented
-   leakage mitigation requires changes.
-8. Record excluded filenames and removed annotation counts.
-9. Validate processed datasets before model training.
-10. Store processed datasets under `data/processed/`.
+7. Document numerical corrections and annotation revisions.
+8. Preserve original split membership where possible.
+9. Prepare a separate validation split for Dataset 3.
+10. Record exclusions and integrity checks.
+11. Store standardized datasets under `data/processed/`.
 
 Non-target objects may remain visible in retained
-images and are treated as background under the
-two-class detection task.
+images and are treated as background.
 
-Excluding images without target objects limits the
-evaluation of false positives on non-target-only scenes.
+Excluding non-target-only images limits the evaluation
+of false-positive behavior on those scenes.
 
-All models must follow the same preprocessing policy.
+## 7. Processed Dataset Setup
 
-## 8. Processed Dataset Setup
-
-Dataset 1 and Dataset 2 preprocessing has been completed
-using the shared class mapping configuration.
-
-### 8.1. Requirements
-
-Install the required preprocessing dependencies:
+### 7.1. Install Dependencies
 
 ```bash
-python -m pip install pyyaml pillow
+python -m pip install pillow pandas pyyaml ImageHash
 ```
 
-Ensure that the original datasets have been extracted
-into their corresponding directories under `data/raw/`.
+Execute all commands from the repository root.
 
-All preprocessing commands must be executed from
-the repository root.
-
-### 8.2. Shared Preprocessing Pipeline
-
-The preprocessing implementation consists of:
-
-| File | Description |
-| --- | --- |
-| `scripts/preprocessing/__init__.py` | Package initialization |
-| `scripts/preprocessing/common.py` | Shared preprocessing and validation functions |
-| `scripts/preprocessing/preprocess_dataset1.py` | Dataset 1 preprocessing entry point |
-| `scripts/preprocessing/preprocess_dataset2.py` | Dataset 2 preprocessing entry point |
-
-Both datasets use the same preprocessing logic
-and class mapping configuration.
-
-The pipeline validates image integrity, image-label
-correspondence, annotation format, and bounding-box
-coordinates before producing the harmonized datasets.
-
-### 8.3. Preprocess Dataset 1
-
-Run:
+### 7.2. Dataset 1 Preprocessing
 
 ```bash
 python -m scripts.preprocessing.preprocess_dataset1
 ```
 
-Input directory:
+Input: `data/raw/dataset1/`
 
-```text
-data/raw/dataset1/
-```
+Output: `data/processed/dataset1/`
 
-Output directory:
+| Split | Original Images | Retained Images | Objects |
+|---|---:|---:|---:|
+| Train | 2908 | 2046 | 4147 |
+| Valid | 835 | 578 | 1227 |
+| Test | 417 | 265 | 512 |
+| Total | 4160 | 2889 | 5886 |
 
-```text
-data/processed/dataset1/
-```
-
-Preprocessing results:
-
-| Split | Original Images | Retained Images | Excluded Images | Unripe Objects | Ripe Objects |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Train | 2,908 | 2,046 | 862 | 2,005 | 2,142 |
-| Validation | 835 | 578 | 257 | 642 | 585 |
-| Test | 417 | 265 | 152 | 266 | 246 |
-| **Total** | **4,160** | **2,889** | **1,271** | **2,913** | **2,973** |
-
-| Metric | Result |
-| --- | ---: |
-| Original objects | 14,558 |
-| Retained objects | 5,886 |
-| Removed objects | 8,672 |
-| Mixed-class images retained | 1,903 |
-| Image retention rate | 69.45% |
-| Object retention rate | 40.43% |
-
-The generated summary report is available at:
-
-[Dataset 1 Preprocessing Summary](../results/preprocessing/dataset1_summary.json)
-
-### 8.4. Preprocess Dataset 2
-
-Run:
+### 7.3. Dataset 2 Preprocessing
 
 ```bash
 python -m scripts.preprocessing.preprocess_dataset2
 ```
 
-Input directory:
+Input: `data/raw/dataset2/yolov8/`
 
-```text
-data/raw/dataset2/yolov8/
+Output: `data/processed/dataset2/`
+
+| Split | Original Images | Retained Images | Objects |
+|---|---:|---:|---:|
+| Train | 10221 | 6080 | 9108 |
+| Valid | 1583 | 1337 | 2232 |
+| Test | 765 | 647 | 1029 |
+| Total | 12569 | 8064 | 12369 |
+
+### 7.4. Dataset 3 Preprocessing
+
+After completing annotation and split preparation:
+
+```bash
+python -m scripts.preprocessing.preprocess_dataset3
 ```
 
-Output directory:
+Input: `data/annotation/dataset3/split_prepared/`
 
-```text
-data/processed/dataset2/
-```
+Output: `data/processed/dataset3/`
 
-Preprocessing results:
+| Split | Input Images | Retained Images | Objects |
+|---|---:|---:|---:|
+| Train | 222 | 222 | 231 |
+| Valid | 56 | 56 | 58 |
+| Test | 74 | 74 | 74 |
+| Total | 352 | 352 | 363 |
 
-| Split | Original Images | Retained Images | Excluded Images | Unripe Objects | Ripe Objects |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Train | 10,221 | 6,080 | 4,141 | 6,439 | 2,669 |
-| Validation | 1,583 | 1,337 | 246 | 1,789 | 443 |
-| Test | 765 | 647 | 118 | 834 | 195 |
-| **Total** | **12,569** | **8,064** | **4,505** | **9,062** | **3,307** |
+All validated images and bounding boxes are preserved
+during the final Dataset 3 preprocessing stage.
 
-| Metric | Result |
-| --- | ---: |
-| Original objects | 21,825 |
-| Retained objects | 12,369 |
-| Removed objects | 9,456 |
-| Mixed-class images retained | 4,747 |
-| Image retention rate | 64.16% |
-| Object retention rate | 56.67% |
+The 100% retention rate applies to the split-prepared
+input, not the original raw dataset.
 
-The generated summary report is available at:
+## 8. Standardized Dataset Format
 
-[Dataset 2 Preprocessing Summary](../results/preprocessing/dataset2_summary.json)
-
-### 8.5. Combined Preprocessing Results
-
-| Metric | Dataset 1 | Dataset 2 | Total |
-| --- | ---: | ---: | ---: |
-| Original images | 4,160 | 12,569 | 16,729 |
-| Retained images | 2,889 | 8,064 | 10,953 |
-| Excluded images | 1,271 | 4,505 | 5,776 |
-| Original objects | 14,558 | 21,825 | 36,383 |
-| Retained objects | 5,886 | 12,369 | 18,255 |
-| Removed objects | 8,672 | 9,456 | 18,128 |
-| Mixed-class images retained | 1,903 | 4,747 | 6,650 |
-
-The combined split distribution is:
-
-| Split | Images | Unripe Objects | Ripe Objects | Total Objects |
-| --- | ---: | ---: | ---: | ---: |
-| Train | 8,126 | 8,444 | 4,811 | 13,255 |
-| Validation | 1,915 | 2,431 | 1,028 | 3,459 |
-| Test | 912 | 1,100 | 441 | 1,541 |
-| **Total** | **10,953** | **11,975** | **6,280** | **18,255** |
-
-These statistics summarize both datasets without
-physically merging their samples.
-
-The original domain identities and dataset splits
-are preserved.
-
-### 8.6. Processed Dataset Format
-
-Both processed datasets use the same directory structure:
+Each processed dataset uses the following structure:
 
 ```text
 dataset/
@@ -721,8 +565,17 @@ dataset/
     └── labels/
 ```
 
-Each processed dataset contains a generated
-YOLO-compatible `data.yaml` configuration:
+YOLO annotation format:
+
+```text
+<class_id> <x_center> <y_center> <width> <height>
+```
+
+Coordinates are normalized relative to image dimensions.
+
+Each annotation row represents one object.
+
+The generated configuration is:
 
 ```yaml
 train: train/images
@@ -734,171 +587,122 @@ names:
   1: Ripe
 ```
 
-Dataset paths must be resolved relative to the
-correct dataset root during model integration.
+Dataset paths must be resolved relative to the correct
+dataset root during model integration.
 
-Each annotation file contains only the target
-class IDs 0 and 1.
+## 9. Combined Dataset Statistics
 
-The original bounding-box coordinate values
-are preserved during class remapping.
+### 9.1. Image Distribution
 
-### 8.7. Reproducing the Preprocessing Results
+| Dataset | Train | Valid | Test | Total |
+|---|---:|---:|---:|---:|
+| Dataset 1 | 2046 | 578 | 265 | 2889 |
+| Dataset 2 | 6080 | 1337 | 647 | 8064 |
+| Dataset 3 | 222 | 56 | 74 | 352 |
+| Total | 8348 | 1971 | 986 | 11305 |
 
-Raw and processed dataset files are not tracked by Git.
+### 9.2. Object Distribution
 
-Each team member must download the original datasets
-and execute the preprocessing scripts locally.
+| Dataset | Unripe | Ripe | Total |
+|---|---:|---:|---:|
+| Dataset 1 | 2913 | 2973 | 5886 |
+| Dataset 2 | 9062 | 3307 | 12369 |
+| Dataset 3 | 163 | 200 | 363 |
+| Total | 12138 | 6480 | 18618 |
 
-After cloning or updating the repository, the
-preprocessing summary reports may already exist
-under `results/preprocessing/`.
+These statistics represent the provisional datasets
+before final leakage mitigation.
 
-The current pipeline does not overwrite existing
-processed datasets or summary reports automatically.
+See [Combined Dataset Statistics](combined_dataset_statistics.md)
+for additional analysis.
 
-Before running or rerunning preprocessing, back up
-or rename any existing output directory and its
-corresponding summary report.
+## 10. Reproducing the Pipeline
 
-The relevant output directories are:
+Dataset files are not tracked by Git.
 
-- `data/processed/dataset1/`
-- `data/processed/dataset2/`
+Each team member must obtain the original datasets
+and required Dataset 3 annotation exports.
 
-The relevant summary reports are:
+The preprocessing scripts intentionally refuse to
+overwrite existing output directories or summary reports.
 
-- `results/preprocessing/dataset1_summary.json`
-- `results/preprocessing/dataset2_summary.json`
+Before rerunning any preprocessing stage:
 
-Run the preprocessing commands:
+1. Back up the existing output directory.
+2. Back up its corresponding summary report.
+3. Preserve the exact annotation export versions.
+4. Execute the required pipeline stages in order.
+5. Compare generated statistics against the tracked reports.
+6. Investigate any differences before model training.
 
-```bash
-python -m scripts.preprocessing.preprocess_dataset1
-python -m scripts.preprocessing.preprocess_dataset2
-```
+For Dataset 3, locally generated manifests and annotation
+workspaces are required between pipeline stages.
 
-Compare the generated statistics with the
-version-controlled preprocessing reports.
+## 11. Model Compatibility
 
-Differences in generated statistics must be
-investigated before model training.
+The standardized datasets will support:
 
-### 8.8. Dataset 3 Preprocessing Status
+- RF-DETR.
+- YOLO11.
+- YOLOv8.
 
-Dataset 3 preprocessing is pending bounding-box
-annotation and duplicate handling.
+YOLO models use YOLO-format annotations.
 
-After annotation and validation, Dataset 3 will
-use the same target class taxonomy and standardized
-processed dataset structure.
+RF-DETR will use its required annotation format,
+generated from the same harmonized dataset.
 
-The planned output directory is:
+Annotation conversion must preserve image membership,
+semantic class mapping, bounding-box geometry,
+and experimental split assignments.
 
-```text
-data/processed/dataset3/
-```
-
-See the [Preprocessing Report](preprocessing_report.md)
-for the complete preprocessing methodology,
-results, and limitations.
-
-## 9. Model Compatibility
-
-The processed datasets will support the following models:
-
-- RF-DETR
-- YOLO11
-- YOLOv8
-
-YOLO models will use YOLO-format annotations.
-
-RF-DETR will use the annotation format required by
-its training implementation, generated from the
-same harmonized dataset.
-
-Annotation conversion must preserve:
-
-- Image membership.
-- Semantic class mapping.
-- Bounding-box geometry.
-- Training, validation, and testing assignments.
-
-All models must use equivalent dataset samples
-for each benchmark experiment.
-
-The processed Dataset 1 and Dataset 2 outputs
-can be used for preliminary model integration.
-
-Final benchmark training must wait until dataset
-validation, duplicate and leakage mitigation,
-annotation conversion, and experimental split
-preparation have been completed.
-
-## 10. Audit and Preprocessing Status
+## 12. Dataset Preparation Status
 
 | Task | Status |
-| --- | --- |
-| Dataset 1 initial audit | Completed |
-| Dataset 1 visualization | Completed |
-| Dataset 2 initial audit | Completed |
-| Dataset 2 integrity validation | Completed |
-| Dataset 2 visualization | Completed |
-| Dataset 3 initial audit | Completed |
-| Dataset 3 duplicate detection | Completed |
-| Dataset 3 visualization | Completed |
-| Unified class taxonomy | Defined |
-| Original-to-target class mapping | Defined |
-| Shared preprocessing pipeline | Completed |
+|---|---|
+| Original dataset audits | Completed |
+| Unified class taxonomy | Completed |
 | Dataset 1 preprocessing | Completed |
 | Dataset 2 preprocessing | Completed |
-| Dataset 1 preprocessing report | Completed |
-| Dataset 2 preprocessing report | Completed |
-| Dataset 3 bounding-box annotation | Pending |
-| Dataset 3 preprocessing | Pending |
+| Dataset 3 annotation | Completed |
+| Dataset 3 annotation revision | Completed |
+| Dataset 3 annotation validation | Completed |
+| Dataset 3 split preparation | Completed |
+| Dataset 3 preprocessing | Completed |
 | Final duplicate and leakage mitigation | Pending |
 | Final dataset validation | Pending |
 | Annotation format conversion | Pending |
 | Experimental split preparation | Pending |
 
-Initial audit and preprocessing completion do not
-establish that the datasets are fully free from
-annotation errors or data leakage.
+Initial preprocessing and annotation validation
+do not establish that all datasets are free from leakage.
 
-Further validation is required before final
-benchmark experiments.
+Final benchmark training requires completion
+of the remaining validation stages.
 
-## 11. Git Tracking
+## 13. Git Tracking
 
-Raw and processed datasets must remain outside
-version control.
-
-Ensure that `.gitignore` contains:
+The following directories must remain outside Git:
 
 ```gitignore
 data/raw/
+data/annotation/
 data/processed/
 ```
 
-The following files should be tracked:
+Track the following project components:
 
-- Dataset configuration files.
+- Dataset configurations.
 - Audit scripts.
 - Preprocessing scripts.
 - Validation scripts.
-- Dataset documentation.
-- Selected visualization samples.
-- Preprocessing summary reports.
+- Documentation.
+- Selected reports and visualization samples.
 - Experimental configurations.
 - Benchmark result summaries.
 
-Do not commit original dataset archives, complete
-image collections, generated annotation collections,
-or model weights.
+Do not commit full image collections, annotation
+collections, dataset archives, or model weights.
 
-Preserve the original downloads and annotations
-to ensure reproducibility.
-
-Processed datasets must be reproducible from the
-original datasets, version-controlled configurations,
-and preprocessing scripts.
+All datasets and derived annotations must be handled
+according to their applicable licenses.
+git add docs/dataset_setup.md
