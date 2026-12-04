@@ -1,0 +1,123 @@
+{
+    "dataset": "dataset3",
+    "stage": "M4.6.6",
+    "finalized_at": "2026-12-04T07:43:22.941514+00:00",
+    "approved_dataset": "data/annotation/dataset3/integrated_v4",
+    "integration_manifest_sha256": "8de9be2b26fcdee909bbb6aad692e775016bc0d170395837e46e78718d89543e",
+    "target_classes": {
+        "0": "Unripe",
+        "1": "Ripe"
+    },
+    "roboflow_test_version": 4,
+    "splits": {
+        "train": {
+            "images": 278,
+            "labels": 278,
+            "objects": 289,
+            "source_class_distribution": {
+                "Ripe": 157,
+                "Unripe": 121
+            },
+            "object_class_distribution": {
+                "Ripe": 160,
+                "Unripe": 129
+            },
+            "class_mismatch_images": 0,
+            "technical_validation_status": "PASSED"
+        },
+        "test": {
+            "images": 74,
+            "labels": 74,
+            "objects": 74,
+            "source_class_distribution": {
+                "Ripe": 40,
+                "Unripe": 34
+            },
+            "object_class_distribution": {
+                "Ripe": 40,
+                "Unripe": 34
+            },
+            "class_mismatch_images": 0,
+            "technical_validation_status": "PASSED"
+        }
+    },
+    "totals": {
+        "images": 352,
+        "labels": 352,
+        "objects": 363,
+        "object_class_distribution": {
+            "Unripe": 163,
+            "Ripe": 200
+        },
+        "corrected_images": 1,
+        "unexpected_annotation_changes": 0,
+        "class_mismatch_images": 0,
+        "exact_file_duplicate_groups": 0,
+        "pixel_duplicate_groups": 0,
+        "revised_test_images_verified": 74
+    },
+    "duplicate_exclusions": {
+        "d3_train_0189.jpg": {
+            "retained_image": "d3_train_0172.jpg",
+            "reason": "Confirmed same-split pixel-level duplicate",
+            "duplicate_type": "same_split"
+        },
+        "d3_train_0171.jpg": {
+            "retained_image": "d3_test_0044.jpg",
+            "reason": "Confirmed cross-split pixel-level duplicate",
+            "duplicate_type": "cross_split"
+        }
+    },
+    "annotation_correction": {
+        "filename": "d3_test_0040.jpg",
+        "split": "test",
+        "previous_class": "Unripe",
+        "revised_class": "Ripe",
+        "previous_class_id": 0,
+        "revised_class_id": 1,
+        "previous_bbox": [
+            0.48723591549295775,
+            0.5587054161162484,
+            0.5563380281690141,
+            0.4998414795244386
+        ],
+        "revised_bbox": [
+            0.49691901408450706,
+            0.5487978863936592,
+            0.6109154929577465,
+            0.5328665785997357
+        ],
+        "reason": "Manual annotation quality review: class correction and bounding box adjustment."
+    },
+    "source_reports": {
+        "integration": {
+            "path": "dataset3_annotation_integration_summary.json",
+            "sha256": "b53b03b0a2debbaea34d32802e6beb2aeae7f0c0ace5273063a3f3191eabdb00"
+        },
+        "initial_validation": {
+            "path": "dataset3_annotation_validation_summary.json",
+            "sha256": "1f5c7b38ed89487ebcc58885b40c55d26c4a79c3c04574d6a825898d2f09be65"
+        },
+        "revision": {
+            "path": "dataset3_annotation_revision_v4_summary.json",
+            "sha256": "077290488291d475f74e05f344bf2cff4a52ba84b6a1b5426ed155f68c7e2c8b"
+        }
+    },
+    "visual_review": {
+        "status": "PASSED",
+        "confirmation_method": "Explicit reviewer confirmation",
+        "corrected_annotation_reviewed": true,
+        "remaining_visual_review_issues": 0
+    },
+    "technical_validation_status": "PASSED",
+    "annotation_validation_status": "COMPLETED",
+    "near_duplicate_validation_status": "PENDING",
+    "original_test_split_preserved": true,
+    "dataset_modified": false,
+    "approved_for_validation_split": true,
+    "approved_for_final_benchmark": false,
+    "limitations": [
+        "Visual review is based on selected samples, multi-object images, and the corrected annotation.",
+        "Near-duplicate leakage assessment remains pending in milestone M5."
+    ]
+}
