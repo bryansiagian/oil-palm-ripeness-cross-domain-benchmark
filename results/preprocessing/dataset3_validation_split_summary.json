@@ -1,0 +1,73 @@
+{
+    "dataset": "dataset3",
+    "stage": "M4.7",
+    "source": "data/annotation/dataset3/integrated_v4",
+    "destination": "data/annotation/dataset3/split_prepared",
+    "random_seed": 42,
+    "split_method": "stratified_random_split",
+    "stratification": "image_level_source_class",
+    "requested_validation_ratio": 0.2,
+    "actual_validation_ratio": 0.2014388489208633,
+    "original_training_images": 278,
+    "original_testing_images": 74,
+    "splits": {
+        "train": {
+            "images": 222,
+            "labels": 222,
+            "objects": 231,
+            "source_class_distribution": {
+                "Unripe": 97,
+                "Ripe": 125
+            },
+            "object_class_distribution": {
+                "Unripe": 103,
+                "Ripe": 128
+            }
+        },
+        "valid": {
+            "images": 56,
+            "labels": 56,
+            "objects": 58,
+            "source_class_distribution": {
+                "Unripe": 24,
+                "Ripe": 32
+            },
+            "object_class_distribution": {
+                "Unripe": 26,
+                "Ripe": 32
+            }
+        },
+        "test": {
+            "images": 74,
+            "labels": 74,
+            "objects": 74,
+            "source_class_distribution": {
+                "Unripe": 34,
+                "Ripe": 40
+            },
+            "object_class_distribution": {
+                "Unripe": 34,
+                "Ripe": 40
+            }
+        }
+    },
+    "totals": {
+        "images": 352,
+        "labels": 352,
+        "objects": 363,
+        "object_class_distribution": {
+            "Unripe": 163,
+            "Ripe": 200
+        }
+    },
+    "split_manifest_sha256": "c7c71a87dd618e20f115cfff36c4c01a54fb99de6e868241bc97a2cdd5b4e02f",
+    "cross_split_filename_overlap": 0,
+    "original_test_split_preserved": true,
+    "image_bytes_preserved": true,
+    "label_bytes_preserved": true,
+    "raw_data_modified": false,
+    "source_dataset_modified": false,
+    "near_duplicate_validation_status": "PENDING",
+    "split_status": "PROVISIONAL",
+    "preparation_status": "COMPLETED"
+}
