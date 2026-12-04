@@ -1,37 +1,32 @@
 
 # Oil Palm Ripeness Cross-Domain Benchmark
 
-A cross-domain object detection benchmark for oil palm
-fresh fruit bunch (FFB) ripeness detection using RF-DETR,
-YOLO11, and YOLOv8.
+A reproducible cross-domain object detection benchmark
+for oil palm fresh fruit bunch (FFB) ripeness detection
+using RF-DETR, YOLO11, and YOLOv8.
 
 This project investigates the ability of object detection
-models to generalize across different oil palm environments,
-including palm oil mills and plantations in Indonesia
-and Malaysia.
+models to generalize across palm oil mills and plantations
+in Indonesia and Malaysia.
 
 ## Project Objectives
 
 1. Harmonize class taxonomies across three public
    oil palm datasets.
-2. Establish a consistent two-class object detection
-   task across different domains.
-3. Evaluate cross-domain generalization between
-   palm oil mills and plantations.
+2. Establish a consistent two-class object detection task.
+3. Evaluate generalization between palm oil mills
+   and plantations.
 4. Evaluate cross-country generalization between
    Indonesia and Malaysia.
 5. Compare RF-DETR, YOLO11, and YOLOv8 in terms
    of detection accuracy and inference speed.
-6. Establish a reproducible benchmark with consistent
-   preprocessing and evaluation protocols.
+6. Establish reproducible preprocessing, training,
+   and evaluation protocols.
 
 ## Datasets
 
-The benchmark uses three publicly available datasets
-from different geographical and environmental domains.
-
-| Dataset | Location | Domain | Year | Annotation Format |
-| --- | --- | --- | ---: | --- |
+| Dataset | Location | Domain | Year | Original Annotation |
+|---|---|---|---:|---|
 | Dataset 1 | South Kalimantan, Indonesia | Palm oil mill | 2023 | YOLO detection |
 | Dataset 2 | Central Kalimantan, Indonesia | Plantation | 2025 | YOLO detection |
 | Dataset 3 | Malaysia | Outdoor plantation | 2024 | Image classification |
@@ -45,69 +40,131 @@ from different geographical and environmental domains.
 ### Original Dataset Statistics
 
 | Dataset | Train | Validation | Test | Total Images | Annotated Objects |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Dataset 1 | 2,908 | 835 | 417 | 4,160 | 14,558 |
-| Dataset 2 | 10,221 | 1,583 | 765 | 12,569 | 21,825 |
+|---|---:|---:|---:|---:|---:|
+| Dataset 1 | 2908 | 835 | 417 | 4160 | 14558 |
+| Dataset 2 | 10221 | 1583 | 765 | 12569 | 21825 |
 | Dataset 3 | 371 | N/A | 95 | 466 | N/A |
-| **Total** | **13,500** | **2,418** | **1,277** | **17,195** | **36,383*** |
+| Total | 13500 | 2418 | 1277 | 17195 | 36383 |
 
-*The total annotated object count includes only
+The original annotated object count includes only
 Dataset 1 and Dataset 2.
 
-Dataset 3 currently contains image-level class labels
-and requires bounding-box annotations before inclusion
-in object detection experiments.
-
-The statistics above describe the original local datasets
-before harmonization and final preprocessing.
+Dataset 3 originally provides image-level class labels.
+Manual bounding-box annotation and subsequent validation
+have now been completed.
 
 ## Unified Class Taxonomy
 
-This project adopts a strict class intersection strategy
-to establish a consistent label space across all datasets.
+The benchmark adopts a strict class intersection strategy.
 
 Only two shared ripeness classes are retained.
 
 | Class ID | Class Name |
-| ---: | --- |
+|---:|---|
 | 0 | Unripe |
 | 1 | Ripe |
 
-Other classes are excluded from the primary benchmark.
+Underripe is not merged into Unripe.
 
-Underripe is not merged into Unripe, and Overripe
-is not merged into Ripe.
+Overripe is not merged into Ripe.
+
+Other classes are excluded from the primary benchmark.
 
 ### Original-to-Target Class Mapping
 
 | Dataset | Unripe Original ID | Ripe Original ID |
-| --- | ---: | ---: |
+|---|---|---|
 | Dataset 1 | 4 | 3 |
 | Dataset 2 | 4 | 2 |
 | Dataset 3 | Directory-based label | Directory-based label |
 
-All datasets will use the same target class taxonomy
-after preprocessing.
+Dataset 3 bounding-box annotations were manually prepared
+using Roboflow and remapped into the benchmark taxonomy.
 
-The complete mapping and preprocessing policies are
-available in:
+The complete class mapping policy is documented in:
 
 - [Class Mapping Configuration](configs/class_mapping.yaml)
-- [Class Harmonization Documentation](docs/class_harmonization.md)
+- [Class Harmonization](docs/class_harmonization.md)
 
-### Expected Target Object Distribution
+## Preprocessing Results
+
+All three datasets have been harmonized into the
+shared two-class YOLO detection format.
+
+### Image Distribution
+
+| Dataset | Original Images | Train | Valid | Test | Retained Images |
+|---|---:|---:|---:|---:|---:|
+| Dataset 1 | 4160 | 2046 | 578 | 265 | 2889 |
+| Dataset 2 | 12569 | 6080 | 1337 | 647 | 8064 |
+| Dataset 3 | 466 | 222 | 56 | 74 | 352 |
+| Total | 17195 | 8348 | 1971 | 986 | 11305 |
+
+### Object Distribution
 
 | Dataset | Unripe | Ripe | Total Objects |
-| --- | ---: | ---: | ---: |
-| Dataset 1 | 2,913 | 2,973 | 5,886 |
-| Dataset 2 | 9,062 | 3,307 | 12,369 |
-| **Total** | **11,975** | **6,280** | **18,255** |
+|---|---:|---:|---:|
+| Dataset 1 | 2913 | 2973 | 5886 |
+| Dataset 2 | 9062 | 3307 | 12369 |
+| Dataset 3 | 163 | 200 | 363 |
+| Total | 12138 | 6480 | 18618 |
 
-Dataset 3 is expected to retain 354 target-class images
-after applying the proposed duplicate exclusions.
+### Object Distribution by Split
 
-Final image and object counts will be determined
-after preprocessing and annotation validation.
+| Split | Unripe | Ripe | Total Objects |
+|---|---:|---:|---:|
+| Train | 8547 | 4939 | 13486 |
+| Valid | 2457 | 1060 | 3517 |
+| Test | 1134 | 481 | 1615 |
+| Total | 12138 | 6480 | 18618 |
+
+These statistics describe the provisional preprocessed
+datasets before final leakage mitigation.
+
+The datasets retain their individual domain identities
+and are not physically merged.
+
+## Dataset 3 Annotation
+
+Dataset 3 was converted from image classification
+into object detection through manual bounding-box
+annotation.
+
+The annotation pipeline includes:
+
+1. Raw dataset auditing.
+2. Exact duplicate detection.
+3. Target-class image selection.
+4. Annotation task preparation.
+5. Manual bounding-box annotation.
+6. Roboflow annotation export.
+7. Image orientation and identity verification.
+8. Class ID remapping.
+9. Numerical bounding-box corrections.
+10. Additional pixel-level duplicate exclusions.
+11. Technical and visual annotation validation.
+12. Stratified validation split preparation.
+
+The final annotation sources are:
+
+| Partition | Roboflow Version |
+|---|---:|
+| Original training partition | 1 |
+| Original testing partition | 4 |
+
+Two additional pixel-level duplicates were excluded
+during integration.
+
+One testing annotation was corrected through
+manual review and re-exported in Roboflow Version 4.
+
+The final Dataset 3 contains 352 images
+and 363 bounding-box annotations.
+
+The original testing partition is preserved among
+the retained eligible samples.
+
+See the [Dataset 3 Preprocessing Report](docs/dataset3_preprocessing_report.md).
 
 ## Models
 
@@ -115,92 +172,64 @@ The following object detection models are planned
 for the benchmark.
 
 | Model | Architecture Family |
-| --- | --- |
+|---|---|
 | RF-DETR | Transformer-based object detection |
 | YOLO11 | YOLO-based object detection |
 | YOLOv8 | YOLO-based object detection |
 
-All models will use the same target classes and
-equivalent dataset samples for each experiment.
+All models will use equivalent dataset samples
+and the same semantic class definitions.
 
 Model-specific annotation formats will be generated
-from the shared harmonized dataset.
+from the shared harmonized datasets.
 
 ## Experimental Design
-
-The benchmark will evaluate both in-domain and
-cross-domain detection performance.
 
 ### In-Domain Evaluation
 
 Models are trained and evaluated using different
 splits from the same dataset.
 
-This establishes a reference performance for each domain.
+This establishes a reference detection performance
+for each domain.
 
 ### Cross-Domain Evaluation
 
-Models are trained using source-domain data and
-evaluated on an unseen target domain.
+Models are trained using source-domain data
+and evaluated on an unseen target domain.
 
 This measures generalization under geographical
 and environmental domain shifts.
 
 ### Leave-One-Dataset-Out Evaluation
 
-The planned leave-one-dataset-out (LODO) experiments are:
-
 | Experiment | Training Domains | Testing Domain |
-| --- | --- | --- |
+|---|---|---|
 | LODO 1 | Dataset 2 + Dataset 3 | Dataset 1 |
 | LODO 2 | Dataset 1 + Dataset 3 | Dataset 2 |
 | LODO 3 | Dataset 1 + Dataset 2 | Dataset 3 |
 
-Training and validation will use source-domain data only.
+Training and validation must use source-domain data only.
 
 The held-out target domain must not be used for
 model training, validation, or hyperparameter selection.
 
-Experiments involving Dataset 3 are conditional on
-the completion of its bounding-box annotations.
-
-The final experimental protocol and dataset splits
-will be documented before benchmark training.
+The final experimental protocol will be established
+after dataset validation and leakage mitigation.
 
 ## Evaluation Metrics
 
-The benchmark will compare model accuracy,
-generalization performance, and inference efficiency.
-
 | Metric | Description |
-| --- | --- |
-| mAP@50 | Mean Average Precision at an IoU threshold of 0.50 |
+|---|---|
+| mAP@50 | Mean Average Precision at IoU 0.50 |
 | mAP@50:95 | Mean Average Precision across IoU thresholds from 0.50 to 0.95 |
-| Domain Drop | Performance degradation between in-domain and cross-domain evaluation |
+| Per-Class AP | Average Precision for each target class |
+| Domain Drop | Detection performance degradation across domains |
 | FPS | Number of images processed per second |
+| Latency | Inference time per image |
 
-Inference speed will be measured using consistent
-hardware and benchmarking conditions.
-
-## Dataset Preparation
-
-The dataset preparation pipeline will include:
-
-1. Dataset acquisition and extraction.
-2. Initial dataset auditing.
-3. Image and annotation validation.
-4. Class taxonomy harmonization.
-5. Target class remapping.
-6. Duplicate detection and leakage mitigation.
-7. Dataset preprocessing.
-8. Annotation format conversion.
-9. Experimental split preparation.
-10. Final dataset validation.
-
-Original datasets will remain unchanged.
-
-Processed datasets will be stored separately under
-`data/processed/`.
+Inference efficiency will be measured using
+consistent hardware and benchmarking conditions.
 
 ## Repository Structure
 
@@ -209,32 +238,57 @@ oil-palm-ripeness-cross-domain-benchmark/
 ├── configs/
 │   ├── dataset1.yaml
 │   └── class_mapping.yaml
+├── data/                       # Local only
+│   ├── raw/
+│   │   ├── dataset1/
+│   │   ├── dataset2/
+│   │   └── dataset3/
+│   ├── annotation/
+│   │   └── dataset3/
+│   └── processed/
+│       ├── dataset1/
+│       ├── dataset2/
+│       └── dataset3/
 ├── docs/
 │   ├── dataset_setup.md
 │   ├── dataset2_audit.md
 │   ├── dataset3_audit.md
-│   └── class_harmonization.md
+│   ├── class_harmonization.md
+│   ├── preprocessing_report.md
+│   ├── dataset3_preprocessing_report.md
+│   └── combined_dataset_statistics.md
 ├── results/
+│   ├── audits/
+│   ├── preprocessing/
 │   └── visualizations/
-│       ├── dataset1/
-│       ├── dataset2/
-│       └── dataset3/
 ├── scripts/
 │   ├── audit_dataset1.py
 │   ├── audit_dataset2.py
 │   ├── audit_dataset3.py
 │   ├── validate_dataset2.py
 │   ├── visualize_dataset1.py
-│   └── visualize_dataset3.py
+│   ├── visualize_dataset3.py
+│   └── preprocessing/
+│       ├── __init__.py
+│       ├── common.py
+│       ├── preprocess_dataset1.py
+│       ├── preprocess_dataset2.py
+│       ├── prepare_dataset3_annotation.py
+│       ├── prepare_dataset3_annotation_tasks.py
+│       ├── check_dataset3_class.py
+│       ├── import_dataset3_annotations.py
+│       ├── validate_dataset3_annotations.py
+│       ├── revise_dataset3_annotations.py
+│       ├── finalize_dataset3_validation.py
+│       ├── prepare_dataset3_validation_split.py
+│       └── preprocess_dataset3.py
 ├── .gitignore
 └── README.md
 ```
 
-Raw and processed dataset directories are excluded
-from version control.
-
-Additional preprocessing, modeling, and evaluation
-components will be added in subsequent development stages.
+Raw datasets, annotation workspaces, processed datasets,
+model weights, and generated training outputs
+are excluded from version control.
 
 ## Getting Started
 
@@ -245,31 +299,23 @@ git clone https://github.com/bryansiagian/oil-palm-ripeness-cross-domain-benchma
 cd oil-palm-ripeness-cross-domain-benchmark
 ```
 
-### 2. Install Audit Dependencies
-
-Python is required to run the dataset audit scripts.
-
-Install the dependencies used by the existing
-audit and visualization scripts:
+### 2. Install Dependencies
 
 ```bash
-python -m pip install pillow pandas pyyaml
+python -m pip install pillow pandas pyyaml ImageHash
 ```
 
 Model-specific dependencies will be documented
-when the modeling pipelines are available.
+during model integration.
 
 ### 3. Download the Datasets
 
 Follow the [Dataset Setup Guide](docs/dataset_setup.md)
-to download the original datasets and configure
-the required directory structure.
+to download and extract the original datasets.
 
-The datasets are not distributed through this repository.
+Dataset files are not distributed through this repository.
 
 ### 4. Run Dataset Audits
-
-Run the following commands from the repository root:
 
 ```bash
 python scripts/audit_dataset1.py
@@ -277,10 +323,7 @@ python scripts/audit_dataset2.py
 python scripts/audit_dataset3.py
 ```
 
-Ensure that each script references the correct
-local dataset directory.
-
-### 5. Generate Dataset Visualizations
+### 5. Generate Initial Visualizations
 
 ```bash
 python scripts/visualize_dataset1.py
@@ -288,114 +331,156 @@ python scripts/validate_dataset2.py
 python scripts/visualize_dataset3.py
 ```
 
-Visualization results are stored under:
+### 6. Preprocess Dataset 1 and Dataset 2
+
+```bash
+python -m scripts.preprocessing.preprocess_dataset1
+python -m scripts.preprocessing.preprocess_dataset2
+```
+
+### 7. Prepare Dataset 3
+
+Dataset 3 requires the original classification dataset
+and the corresponding Roboflow annotation exports.
+
+The complete preparation procedure is documented in:
+
+[Dataset 3 Preprocessing Report](docs/dataset3_preprocessing_report.md)
+
+After completing annotation integration, validation,
+and split preparation, execute:
+
+```bash
+python -m scripts.preprocessing.preprocess_dataset3
+```
+
+### 8. Verify Processed Datasets
+
+Each processed dataset follows this directory structure:
 
 ```text
-results/visualizations/
+dataset/
+├── data.yaml
+├── train/
+│   ├── images/
+│   └── labels/
+├── valid/
+│   ├── images/
+│   └── labels/
+└── test/
+    ├── images/
+    └── labels/
 ```
+
+Dataset configuration:
+
+```yaml
+train: train/images
+val: valid/images
+test: test/images
+nc: 2
+names:
+  0: Unripe
+  1: Ripe
+```
+
+Dataset paths must be resolved relative to the
+appropriate dataset root during model integration.
+
+Existing output directories and summary reports must
+be backed up before rerunning preprocessing scripts.
 
 ## Documentation
 
 | Document | Description |
-| --- | --- |
-| [Dataset Setup Guide](docs/dataset_setup.md) | Dataset sources, extraction, structure, and statistics |
-| [Dataset 2 Audit Report](docs/dataset2_audit.md) | Annotation validation, image integrity, and duplicate findings |
-| [Dataset 3 Audit Report](docs/dataset3_audit.md) | Image integrity, duplicate handling, and annotation limitations |
-| [Class Harmonization](docs/class_harmonization.md) | Unified taxonomy, class mapping, and preprocessing policies |
-| [Class Mapping Configuration](configs/class_mapping.yaml) | Machine-readable class mapping for all datasets |
+|---|---|
+| [Dataset Setup](docs/dataset_setup.md) | Dataset acquisition and local setup |
+| [Dataset 2 Audit](docs/dataset2_audit.md) | Dataset 2 integrity and audit results |
+| [Dataset 3 Audit](docs/dataset3_audit.md) | Original Dataset 3 audit results |
+| [Class Harmonization](docs/class_harmonization.md) | Unified taxonomy and mapping policies |
+| [Preprocessing Report](docs/preprocessing_report.md) | Cross-dataset preprocessing methodology |
+| [Dataset 3 Preprocessing](docs/dataset3_preprocessing_report.md) | Annotation, correction, and preprocessing |
+| [Combined Dataset Statistics](docs/combined_dataset_statistics.md) | Harmonized dataset distributions |
+
+## Preprocessing Reports
+
+- [Dataset 1 Summary](results/preprocessing/dataset1_summary.json)
+- [Dataset 2 Summary](results/preprocessing/dataset2_summary.json)
+- [Dataset 3 Summary](results/preprocessing/dataset3_summary.json)
+- [Dataset 3 Final Annotation Validation](results/preprocessing/dataset3_annotation_final_validation_summary.json)
+- [Dataset 3 Validation Split](results/preprocessing/dataset3_validation_split_summary.json)
 
 ## Project Status
 
-### Phase 1 — Repository and Dataset Auditing
+| Milestone | Description | Status |
+|---|---|---|
+| M0 | Initial Dataset Audit | Completed |
+| M1 | Class Taxonomy Decision | Completed |
+| M2 | Class Mapping and Documentation | Completed |
+| M3 | Dataset 1 and Dataset 2 Preprocessing | Completed |
+| M4 | Dataset 3 Annotation and Preprocessing | Completed |
+| M5 | Dataset Validation and Leakage Detection | In Progress |
+| M6 | YOLO and COCO Format Conversion | Pending |
+| M7 | Experimental Split and LODO Setup | Pending |
+| M8 | Evaluation Pipeline | Pending |
+| M9 | Model Integration | Pending |
+| M10 | Final Benchmark and Analysis | Pending |
 
-- [x] Repository initialization.
-- [x] Dataset acquisition and directory setup.
-- [x] Dataset 1 initial audit.
-- [x] Dataset 1 visualization.
-- [x] Dataset 2 initial audit.
-- [x] Dataset 2 image integrity validation.
-- [x] Dataset 2 visualization.
-- [x] Dataset 3 initial audit.
-- [x] Dataset 3 duplicate detection.
-- [x] Dataset 3 visualization.
+### Current Dataset Status
 
-### Phase 2 — Class Harmonization and Preprocessing
-
-- [x] Define the shared target classes.
-- [x] Define the original-to-target class mapping.
-- [x] Document class harmonization policies.
-- [ ] Preprocess Dataset 1.
-- [ ] Preprocess Dataset 2.
-- [ ] Prepare Dataset 3 bounding-box annotations.
-- [ ] Preprocess Dataset 3.
-- [ ] Complete duplicate and leakage mitigation.
-- [ ] Validate the processed datasets.
-- [ ] Convert annotations into model-compatible formats.
-
-### Phase 3 — Model Development
-
-- [ ] Implement RF-DETR training pipeline.
-- [ ] Implement YOLO11 training pipeline.
-- [ ] Implement YOLOv8 training pipeline.
-- [ ] Validate model input and output formats.
-- [ ] Configure training environments.
-- [ ] Perform initial model smoke tests.
-
-### Phase 4 — Benchmark Experiments
-
-- [ ] Finalize the experimental protocol.
-- [ ] Prepare experimental dataset splits.
-- [ ] Conduct in-domain training and evaluation.
-- [ ] Conduct cross-domain training and evaluation.
-- [ ] Conduct leave-one-dataset-out experiments.
-- [ ] Measure inference speed.
-
-### Phase 5 — Evaluation and Analysis
-
-- [ ] Compare detection accuracy.
-- [ ] Analyze cross-domain performance degradation.
-- [ ] Compare inference efficiency.
-- [ ] Generate benchmark tables and visualizations.
-- [ ] Document experimental findings.
-- [ ] Complete the final project report.
+- [x] Original dataset auditing.
+- [x] Unified class taxonomy.
+- [x] Dataset 1 preprocessing.
+- [x] Dataset 2 preprocessing.
+- [x] Dataset 3 manual bounding-box annotation.
+- [x] Dataset 3 annotation correction and validation.
+- [x] Dataset 3 validation split preparation.
+- [x] Dataset 3 preprocessing.
+- [ ] Final validation of all processed datasets.
+- [ ] Near-duplicate review and leakage mitigation.
+- [ ] Final experimental dataset preparation.
+- [ ] Model-specific annotation conversion.
+- [ ] Final benchmark experiments.
 
 ## Known Limitations
 
 - Dataset 1 has an unresolved one-object difference
   between the local audit and the original publication.
-- Dataset 1 class mapping requires further confirmation
-  against the original class definitions.
-- Dataset 2 has an unresolved difference of 1,934 images
-  between the local archive and previously reported counts.
-- Dataset 3 contains image-level labels and requires
-  bounding-box annotations.
-- Dataset 3 contains exact duplicates, including
-  duplicates across training and testing splits.
-- Near-duplicate and correlated-frame leakage checks
-  have not been completed.
-- The datasets contain different class distributions,
-  environmental conditions, and annotation criteria.
+- Dataset 1 class mapping requires confirmation
+  against authoritative dataset metadata.
+- Dataset 2 has an unresolved difference of 1934 images
+  between the local archive and reported dataset counts.
+- Dataset 3 bounding-box annotations were manually created
+  and may contain annotation subjectivity.
+- Dataset 3 is substantially smaller than Dataset 1
+  and Dataset 2.
+- Dataset 3 export images may differ in orientation
+  and JPEG encoding from the original images.
+- Near-duplicate and correlated-image leakage assessment
+  is not yet complete.
 - Shared class names do not guarantee identical
-  ripeness annotation criteria across datasets.
-
-These limitations will be addressed or documented
-before final benchmark evaluation.
+  ripeness grading criteria across all domains.
+- Removing non-target-only images limits evaluation
+  of false positives on those scenes.
 
 ## Reproducibility
 
-To ensure reproducibility, the project will maintain:
+The benchmark maintains:
 
 - Version-controlled dataset configurations.
 - Documented class mapping policies.
 - Reproducible preprocessing scripts.
-- Consistent experimental dataset splits.
-- Documented training configurations.
-- Shared evaluation protocols.
-- Recorded benchmark results.
+- Versioned annotation integration procedures.
+- Recorded integrity checks and dataset statistics.
+- Consistent experimental dataset assignments.
+- Shared training and evaluation protocols.
 
-Raw datasets, processed datasets, model weights,
-and generated training outputs are excluded
-from version control.
+Exact reproduction of Dataset 3 requires access
+to the corresponding annotation export versions.
+
+Final benchmark training must wait until leakage
+mitigation and experimental split preparation
+have been completed.
 
 ## Acknowledgments
 
@@ -403,5 +488,5 @@ This project uses publicly available oil palm datasets
 published through Scientific Data, Data in Brief,
 Science Data Bank, and Zenodo.
 
-All original datasets remain subject to their
-respective licenses and usage conditions.
+All original datasets and derived annotations remain
+subject to their applicable licenses and usage conditions.

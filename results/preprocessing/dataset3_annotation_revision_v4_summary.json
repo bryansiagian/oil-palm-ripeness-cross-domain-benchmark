@@ -1,0 +1,132 @@
+{
+    "dataset": "dataset3",
+    "stage": "M4.6.5",
+    "revision": "v4",
+    "previous_dataset": "data/annotation/dataset3/integrated",
+    "revised_dataset": "data/annotation/dataset3/integrated_v4",
+    "roboflow_export": "data/annotation/dataset3/exports/roboflow_test_v4",
+    "roboflow_metadata": {
+        "workspace": "bryans-workspace-0mqbi",
+        "project": "oil-palm-ripeness-d3-test-i7ce2",
+        "version": 4,
+        "license": "CC BY 4.0",
+        "url": "https://universe.roboflow.com/bryans-workspace-0mqbi/oil-palm-ripeness-d3-test-i7ce2/dataset/4"
+    },
+    "class_mapping": {
+        "0": 1,
+        "1": 0
+    },
+    "correction": {
+        "filename": "d3_test_0040.jpg",
+        "split": "test",
+        "previous_class": "Unripe",
+        "revised_class": "Ripe",
+        "previous_class_id": 0,
+        "revised_class_id": 1,
+        "previous_bbox": [
+            0.48723591549295775,
+            0.5587054161162484,
+            0.5563380281690141,
+            0.4998414795244386
+        ],
+        "revised_bbox": [
+            0.49691901408450706,
+            0.5487978863936592,
+            0.6109154929577465,
+            0.5328665785997357
+        ],
+        "reason": "Manual annotation quality review: class correction and bounding box adjustment."
+    },
+    "splits": {
+        "train": {
+            "images": 278,
+            "labels": 278,
+            "objects": 289,
+            "source_class_distribution": {
+                "Ripe": 157,
+                "Unripe": 121
+            },
+            "object_class_distribution": {
+                "Ripe": 160,
+                "Unripe": 129
+            },
+            "class_mismatch_images": 0,
+            "technical_validation_status": "PASSED"
+        },
+        "test": {
+            "images": 74,
+            "labels": 74,
+            "objects": 74,
+            "source_class_distribution": {
+                "Ripe": 40,
+                "Unripe": 34
+            },
+            "object_class_distribution": {
+                "Ripe": 40,
+                "Unripe": 34
+            },
+            "class_mismatch_images": 0,
+            "technical_validation_status": "PASSED"
+        }
+    },
+    "totals": {
+        "images": 352,
+        "labels": 352,
+        "objects": 363,
+        "object_class_distribution": {
+            "Unripe": 163,
+            "Ripe": 200
+        },
+        "corrected_images": 1,
+        "unexpected_annotation_changes": 0,
+        "class_mismatch_images": 0,
+        "exact_file_duplicate_groups": 0,
+        "pixel_duplicate_groups": 0,
+        "revised_test_images_verified": 74
+    },
+    "test_export_bbox_corrections": [
+        {
+            "label_file": "data/annotation/dataset3/exports/roboflow_test_v4/train/labels/d3_test_0034_jpg.rf.5b0e94ed82975587e12fe6d35f8bd067.txt",
+            "line_number": 1,
+            "original_bbox": [
+                0.5451232394366197,
+                0.5131439894319683,
+                0.9097711267605634,
+                0.7257727873183619
+            ],
+            "corrected_bbox": [
+                0.545118838028169,
+                0.5131439894319683,
+                0.9097623239436621,
+                0.7257727873183619
+            ],
+            "original_corners": [
+                0.09023767605633798,
+                0.1502575957727873,
+                1.0000088028169014,
+                0.8760303830911492
+            ],
+            "corrected_corners": [
+                0.09023767605633798,
+                0.1502575957727873,
+                1.0,
+                0.8760303830911492
+            ],
+            "overflow": 8.802816901409827e-06,
+            "correction_type": "boundary_clipping",
+            "source_class_id": 0,
+            "target_class_id": 1,
+            "filename": "d3_test_0034.jpg"
+        }
+    ],
+    "training_annotations_modified": false,
+    "previous_dataset_modified": false,
+    "raw_data_modified": false,
+    "export_data_modified": false,
+    "original_test_split_preserved": true,
+    "technical_validation_status": "PASSED",
+    "visual_annotation_review_status": "PENDING",
+    "near_duplicate_validation_status": "PENDING",
+    "revision_status": "COMPLETED",
+    "overall_validation_status": "REVIEW_REQUIRED"
+}

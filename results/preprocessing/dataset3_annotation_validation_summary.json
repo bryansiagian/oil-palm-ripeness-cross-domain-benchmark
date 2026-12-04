@@ -1,0 +1,149 @@
+{
+    "dataset": "dataset3",
+    "stage": "M4.6",
+    "source": "data/annotation/dataset3/integrated",
+    "target_classes": {
+        "0": "Unripe",
+        "1": "Ripe"
+    },
+    "splits": {
+        "train": {
+            "images": 278,
+            "labels": 278,
+            "valid_images": 278,
+            "valid_labels": 278,
+            "valid_objects": 289,
+            "missing_labels": 0,
+            "orphan_labels": 0,
+            "corrupted_images": 0,
+            "invalid_labels": 0,
+            "invalid_bounding_boxes": 0,
+            "duplicate_bounding_boxes": 0,
+            "image_integrity_failures": 0,
+            "label_integrity_failures": 0,
+            "source_class_distribution": {
+                "Unripe": 121,
+                "Ripe": 157
+            },
+            "object_class_distribution": {
+                "Unripe": 129,
+                "Ripe": 160
+            },
+            "images_per_annotated_class": {
+                "Unripe": 121,
+                "Ripe": 157
+            },
+            "image_dimensions": {
+                "3024x4032": 19,
+                "4032x3024": 58,
+                "757x568": 136,
+                "824x464": 5,
+                "2400x3200": 22,
+                "3200x2400": 8,
+                "2250x4000": 29,
+                "4160x3120": 1
+            },
+            "class_review_required_images": 0,
+            "class_mismatch_types": {},
+            "technical_validation_status": "PASSED"
+        },
+        "test": {
+            "images": 74,
+            "labels": 74,
+            "valid_images": 74,
+            "valid_labels": 74,
+            "valid_objects": 74,
+            "missing_labels": 0,
+            "orphan_labels": 0,
+            "corrupted_images": 0,
+            "invalid_labels": 0,
+            "invalid_bounding_boxes": 0,
+            "duplicate_bounding_boxes": 0,
+            "image_integrity_failures": 0,
+            "label_integrity_failures": 0,
+            "source_class_distribution": {
+                "Unripe": 34,
+                "Ripe": 40
+            },
+            "object_class_distribution": {
+                "Unripe": 35,
+                "Ripe": 39
+            },
+            "images_per_annotated_class": {
+                "Unripe": 35,
+                "Ripe": 39
+            },
+            "image_dimensions": {
+                "757x568": 42,
+                "824x464": 1,
+                "2400x3200": 11,
+                "3024x4032": 8,
+                "4032x3024": 5,
+                "2250x4000": 2,
+                "3200x2400": 5
+            },
+            "class_review_required_images": 1,
+            "class_mismatch_types": {
+                "source_class_absent": 1
+            },
+            "technical_validation_status": "PASSED"
+        }
+    },
+    "totals": {
+        "images": 352,
+        "labels": 352,
+        "valid_images": 352,
+        "valid_labels": 352,
+        "valid_objects": 363,
+        "source_class_distribution": {
+            "Ripe": 197,
+            "Unripe": 155
+        },
+        "object_class_distribution": {
+            "Ripe": 199,
+            "Unripe": 164
+        },
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "corrupted_images": 0,
+        "invalid_labels": 0,
+        "invalid_bounding_boxes": 0,
+        "duplicate_bounding_boxes": 0,
+        "unique_file_hashes": 352,
+        "unique_integrated_pixel_hashes": 352,
+        "unique_original_pixel_hashes": 352,
+        "exact_file_duplicate_groups": 0,
+        "pixel_duplicate_groups": 0
+    },
+    "class_consistency": {
+        "matching_images": 351,
+        "review_required_images": 1,
+        "mismatch_types": {
+            "source_class_absent": 1
+        },
+        "report_path": "results/preprocessing/dataset3_class_mismatches.csv",
+        "review_status": "PENDING",
+        "policy": "Source image-level labels are reference labels, not automatic object-level ground truth. Mismatches require manual review."
+    },
+    "visualizations": {
+        "random_seed": 42,
+        "samples_per_class_per_split": 5,
+        "sample_visualizations": 20,
+        "class_mismatch_visualizations": 1,
+        "multi_object_visualizations": 6,
+        "total_visualization_files": 27,
+        "output_directory": "results/visualizations/dataset3_annotation_validation"
+    },
+    "technical_validation_status": "PASSED",
+    "visual_annotation_review_status": "PENDING",
+    "near_duplicate_validation_status": "PENDING",
+    "overall_validation_status": "REVIEW_REQUIRED",
+    "original_test_split_preserved": true,
+    "dataset_modified": false,
+    "annotations_modified": false,
+    "limitations": [
+        "Technical validation does not establish semantic annotation correctness.",
+        "Visual samples do not guarantee the quality of every annotation.",
+        "Near-duplicate leakage detection is performed separately in M5."
+    ]
+}

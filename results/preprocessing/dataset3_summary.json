@@ -1,0 +1,124 @@
+{
+    "dataset": "dataset3",
+    "stage": "M4.8",
+    "mapping_version": "1.0",
+    "strategy": "strict_intersection",
+    "target_classes": {
+        "0": "Unripe",
+        "1": "Ripe"
+    },
+    "source": "data/annotation/dataset3/split_prepared",
+    "destination": "data/processed/dataset3",
+    "source_annotation_revision": "v4",
+    "source_split_manifest_sha256": "c7c71a87dd618e20f115cfff36c4c01a54fb99de6e868241bc97a2cdd5b4e02f",
+    "source_split_report_sha256": "5be85191fddba7f1263671cab0ed4153919569b4727770574a16bc262feb9607",
+    "splits": {
+        "train": {
+            "original_images": 222,
+            "retained_images": 222,
+            "excluded_images": 0,
+            "mixed_class_images": 0,
+            "original_objects": 231,
+            "retained_objects": 231,
+            "removed_objects": 0,
+            "original_class_counts": {
+                "0": 103,
+                "1": 128
+            },
+            "target_class_counts": {
+                "0": 103,
+                "1": 128
+            },
+            "images_per_target_class": {
+                "0": 97,
+                "1": 125
+            },
+            "excluded_filenames": []
+        },
+        "valid": {
+            "original_images": 56,
+            "retained_images": 56,
+            "excluded_images": 0,
+            "mixed_class_images": 0,
+            "original_objects": 58,
+            "retained_objects": 58,
+            "removed_objects": 0,
+            "original_class_counts": {
+                "0": 26,
+                "1": 32
+            },
+            "target_class_counts": {
+                "0": 26,
+                "1": 32
+            },
+            "images_per_target_class": {
+                "0": 24,
+                "1": 32
+            },
+            "excluded_filenames": []
+        },
+        "test": {
+            "original_images": 74,
+            "retained_images": 74,
+            "excluded_images": 0,
+            "mixed_class_images": 0,
+            "original_objects": 74,
+            "retained_objects": 74,
+            "removed_objects": 0,
+            "original_class_counts": {
+                "0": 34,
+                "1": 40
+            },
+            "target_class_counts": {
+                "0": 34,
+                "1": 40
+            },
+            "images_per_target_class": {
+                "0": 34,
+                "1": 40
+            },
+            "excluded_filenames": []
+        }
+    },
+    "totals": {
+        "original_images": 352,
+        "retained_images": 352,
+        "excluded_images": 0,
+        "mixed_class_images": 0,
+        "original_objects": 363,
+        "retained_objects": 363,
+        "removed_objects": 0,
+        "original_class_counts": {
+            "0": 163,
+            "1": 200
+        },
+        "target_class_counts": {
+            "0": 163,
+            "1": 200
+        },
+        "images_per_target_class": {
+            "0": 155,
+            "1": 197
+        },
+        "image_retention_rate": 100.0,
+        "object_retention_rate": 100.0
+    },
+    "statistics_scope": "Input and retention statistics refer to the validated and split-prepared Dataset 3, not the original raw classification dataset.",
+    "random_seed": 42,
+    "original_test_split_preserved": true,
+    "split_assignments_preserved": true,
+    "image_bytes_preserved": true,
+    "label_bytes_preserved": true,
+    "bounding_box_coordinates_preserved": true,
+    "class_remapping_applied": false,
+    "resize_applied": false,
+    "augmentation_applied": false,
+    "raw_data_modified": false,
+    "source_dataset_modified": false,
+    "exact_file_duplicate_groups": 0,
+    "pixel_duplicate_groups": 0,
+    "near_duplicate_validation_status": "PENDING",
+    "split_status": "PROVISIONAL",
+    "validation_status": "Preliminary preprocessing checks only. Near-duplicate and leakage checks are pending.",
+    "preprocessing_status": "COMPLETED"
+}
