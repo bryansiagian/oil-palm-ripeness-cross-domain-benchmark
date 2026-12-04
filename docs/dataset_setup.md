@@ -705,4 +705,3 @@ collections, dataset archives, or model weights.
 
 All datasets and derived annotations must be handled
 according to their applicable licenses.
-git add docs/dataset_setup.md
