@@ -3,7 +3,8 @@
     "validation_type": "image_and_bounding_box",
     "requested_datasets": [
         "dataset1",
-        "dataset2"
+        "dataset2",
+        "dataset3"
     ],
     "datasets": {
         "dataset1": {
@@ -211,24 +212,127 @@
             },
             "errors": [],
             "status": "PASSED"
+        },
+        "dataset3": {
+            "dataset": "dataset3",
+            "directory": "data/processed/dataset3",
+            "splits": {
+                "train": {
+                    "split": "train",
+                    "images": 222,
+                    "labels": 222,
+                    "valid_images": 222,
+                    "valid_labels": 222,
+                    "total_annotation_rows": 231,
+                    "valid_objects": 231,
+                    "expected_images": 222,
+                    "expected_objects": 231,
+                    "class_counts": {
+                        "Unripe": 103,
+                        "Ripe": 128
+                    },
+                    "expected_class_counts": {
+                        "Unripe": 103,
+                        "Ripe": 128
+                    },
+                    "missing_labels": [],
+                    "orphan_labels": [],
+                    "corrupted_images": [],
+                    "invalid_labels": [],
+                    "duplicate_boxes": [],
+                    "errors": [],
+                    "status": "PASSED"
+                },
+                "valid": {
+                    "split": "valid",
+                    "images": 56,
+                    "labels": 56,
+                    "valid_images": 56,
+                    "valid_labels": 56,
+                    "total_annotation_rows": 58,
+                    "valid_objects": 58,
+                    "expected_images": 56,
+                    "expected_objects": 58,
+                    "class_counts": {
+                        "Unripe": 26,
+                        "Ripe": 32
+                    },
+                    "expected_class_counts": {
+                        "Unripe": 26,
+                        "Ripe": 32
+                    },
+                    "missing_labels": [],
+                    "orphan_labels": [],
+                    "corrupted_images": [],
+                    "invalid_labels": [],
+                    "duplicate_boxes": [],
+                    "errors": [],
+                    "status": "PASSED"
+                },
+                "test": {
+                    "split": "test",
+                    "images": 74,
+                    "labels": 74,
+                    "valid_images": 74,
+                    "valid_labels": 74,
+                    "total_annotation_rows": 74,
+                    "valid_objects": 74,
+                    "expected_images": 74,
+                    "expected_objects": 74,
+                    "class_counts": {
+                        "Unripe": 34,
+                        "Ripe": 40
+                    },
+                    "expected_class_counts": {
+                        "Unripe": 34,
+                        "Ripe": 40
+                    },
+                    "missing_labels": [],
+                    "orphan_labels": [],
+                    "corrupted_images": [],
+                    "invalid_labels": [],
+                    "duplicate_boxes": [],
+                    "errors": [],
+                    "status": "PASSED"
+                }
+            },
+            "totals": {
+                "images": 352,
+                "labels": 352,
+                "valid_images": 352,
+                "valid_labels": 352,
+                "total_annotation_rows": 363,
+                "valid_objects": 363,
+                "corrupted_images": 0,
+                "invalid_labels": 0,
+                "duplicate_boxes": 0,
+                "missing_labels": 0,
+                "orphan_labels": 0,
+                "class_counts": {
+                    "Unripe": 163,
+                    "Ripe": 200
+                }
+            },
+            "errors": [],
+            "status": "PASSED"
         }
     },
     "execution_errors": {},
     "totals": {
-        "images": 10953,
-        "labels": 10953,
-        "valid_images": 10953,
-        "valid_labels": 10953,
-        "total_annotation_rows": 18255,
-        "valid_objects": 18255,
+        "images": 11305,
+        "labels": 11305,
+        "valid_images": 11305,
+        "valid_labels": 11305,
+        "total_annotation_rows": 18618,
+        "valid_objects": 18618,
         "corrupted_images": 0,
         "invalid_labels": 0,
         "duplicate_boxes": 0,
         "missing_labels": 0,
         "orphan_labels": 0,
         "class_counts": {
-            "Unripe": 11975,
-            "Ripe": 6280
+            "Unripe": 12138,
+            "Ripe": 6480
         }
     },
     "dataset_modified": false,
