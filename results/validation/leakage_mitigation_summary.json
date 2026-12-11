@@ -1,0 +1,256 @@
+{
+    "stage": "M5.6",
+    "policy": "confirmed_components_test_over_valid_over_train",
+    "source": "data/processed",
+    "destination": "data/processed/benchmark",
+    "input_artifact_sha256": {
+        "results/validation/leakage_review_queue.csv": "af11a4e85bbcdb44e78ed53dda9924055f28a00cf13a5a5785172b4bbdf05ee7",
+        "results/validation/perceptual_hashes.csv": "7e7f063cf05868edb9a7bf5619ffce5070380d8ef039329a2f5f036f24b37ca5",
+        "results/validation/leakage_analysis_summary.json": "2b7b418a0072bbda82952addc66bbc8745e17172688d8f1a761e4e626374a4c9",
+        "results/validation/leakage_review_decisions.csv": "ff61404003277331b36d804c5cf58037c13db54d45184cb16cdccc7c7e4a9fdf",
+        "results/validation/annotation_validation_summary.json": "2687929683e1c08ce1e8a20572f5ad40ff398ecd78e6c7d945736352721556e2",
+        "results/validation/confirmed_leakage_pairs.csv": "0dcfef0857448f2631a3c22a6371e5770138a84a2d58384ed1c169b4c88ee3f5",
+        "results/validation/review_dataset_snapshot.csv": "c6d2d98a1bce4c8e60453adfa83ec846f7801783edae1eb13a79124cddd0d685",
+        "results/validation/final_review_summary.json": "1f553e5690ceaecdc43e6cf5b8f54efd2bf4868d46a1d79dcd82993b19131784"
+    },
+    "datasets": {
+        "dataset1": {
+            "train": {
+                "before": {
+                    "images": 2046,
+                    "objects": 4147,
+                    "unripe": 2005,
+                    "ripe": 2142
+                },
+                "excluded": {
+                    "images": 571,
+                    "objects": 1127,
+                    "unripe": 555,
+                    "ripe": 572
+                },
+                "after": {
+                    "images": 1475,
+                    "objects": 3020,
+                    "unripe": 1450,
+                    "ripe": 1570
+                },
+                "image_retention_percent": 72.09
+            },
+            "valid": {
+                "before": {
+                    "images": 578,
+                    "objects": 1227,
+                    "unripe": 642,
+                    "ripe": 585
+                },
+                "excluded": {
+                    "images": 71,
+                    "objects": 153,
+                    "unripe": 95,
+                    "ripe": 58
+                },
+                "after": {
+                    "images": 507,
+                    "objects": 1074,
+                    "unripe": 547,
+                    "ripe": 527
+                },
+                "image_retention_percent": 87.72
+            },
+            "test": {
+                "before": {
+                    "images": 265,
+                    "objects": 512,
+                    "unripe": 266,
+                    "ripe": 246
+                },
+                "excluded": {
+                    "images": 0,
+                    "objects": 0,
+                    "unripe": 0,
+                    "ripe": 0
+                },
+                "after": {
+                    "images": 265,
+                    "objects": 512,
+                    "unripe": 266,
+                    "ripe": 246
+                },
+                "image_retention_percent": 100.0
+            }
+        },
+        "dataset2": {
+            "train": {
+                "before": {
+                    "images": 6080,
+                    "objects": 9108,
+                    "unripe": 6439,
+                    "ripe": 2669
+                },
+                "excluded": {
+                    "images": 5,
+                    "objects": 5,
+                    "unripe": 0,
+                    "ripe": 5
+                },
+                "after": {
+                    "images": 6075,
+                    "objects": 9103,
+                    "unripe": 6439,
+                    "ripe": 2664
+                },
+                "image_retention_percent": 99.92
+            },
+            "valid": {
+                "before": {
+                    "images": 1337,
+                    "objects": 2232,
+                    "unripe": 1789,
+                    "ripe": 443
+                },
+                "excluded": {
+                    "images": 0,
+                    "objects": 0,
+                    "unripe": 0,
+                    "ripe": 0
+                },
+                "after": {
+                    "images": 1337,
+                    "objects": 2232,
+                    "unripe": 1789,
+                    "ripe": 443
+                },
+                "image_retention_percent": 100.0
+            },
+            "test": {
+                "before": {
+                    "images": 647,
+                    "objects": 1029,
+                    "unripe": 834,
+                    "ripe": 195
+                },
+                "excluded": {
+                    "images": 0,
+                    "objects": 0,
+                    "unripe": 0,
+                    "ripe": 0
+                },
+                "after": {
+                    "images": 647,
+                    "objects": 1029,
+                    "unripe": 834,
+                    "ripe": 195
+                },
+                "image_retention_percent": 100.0
+            }
+        },
+        "dataset3": {
+            "train": {
+                "before": {
+                    "images": 222,
+                    "objects": 231,
+                    "unripe": 103,
+                    "ripe": 128
+                },
+                "excluded": {
+                    "images": 12,
+                    "objects": 13,
+                    "unripe": 6,
+                    "ripe": 7
+                },
+                "after": {
+                    "images": 210,
+                    "objects": 218,
+                    "unripe": 97,
+                    "ripe": 121
+                },
+                "image_retention_percent": 94.59
+            },
+            "valid": {
+                "before": {
+                    "images": 56,
+                    "objects": 58,
+                    "unripe": 26,
+                    "ripe": 32
+                },
+                "excluded": {
+                    "images": 1,
+                    "objects": 1,
+                    "unripe": 1,
+                    "ripe": 0
+                },
+                "after": {
+                    "images": 55,
+                    "objects": 57,
+                    "unripe": 25,
+                    "ripe": 32
+                },
+                "image_retention_percent": 98.21
+            },
+            "test": {
+                "before": {
+                    "images": 74,
+                    "objects": 74,
+                    "unripe": 34,
+                    "ripe": 40
+                },
+                "excluded": {
+                    "images": 0,
+                    "objects": 0,
+                    "unripe": 0,
+                    "ripe": 0
+                },
+                "after": {
+                    "images": 74,
+                    "objects": 74,
+                    "unripe": 34,
+                    "ripe": 40
+                },
+                "image_retention_percent": 100.0
+            }
+        }
+    },
+    "totals": {
+        "confirmed_pairs": 778,
+        "confirmed_images": 1079,
+        "confirmed_components": 370,
+        "before": {
+            "images": 11305,
+            "objects": 18618,
+            "unripe": 12138,
+            "ripe": 6480
+        },
+        "excluded": {
+            "images": 660,
+            "objects": 1299,
+            "unripe": 657,
+            "ripe": 642
+        },
+        "after": {
+            "images": 10645,
+            "objects": 17319,
+            "unripe": 11481,
+            "ripe": 5838
+        },
+        "remaining_confirmed_cross_split_pairs": 0,
+        "test_images_excluded": 0,
+        "pending_same_split_bridge_pairs": 182,
+        "unique_retained_bridge_images": 151,
+        "rejected_pairs_inside_confirmed_components": 0
+    },
+    "source_dataset_modified": false,
+    "limitations": [
+        "Confirmed edges are visual judgments, not proof of identical images.",
+        "Components are conservative exclusion groups, not identity equivalence classes.",
+        "Pending same-split edges are flagged, not automatically treated as confirmed.",
+        "pHash can miss rotation, cropping and correlated capture sequences.",
+        "Zero retained confirmed edges does not establish zero unknown leakage."
+    ],
+    "plan_sha256": "908107a52e5a802150ca753a1911dc60a088c5248bec209a6e3e9732cc9b23db",
+    "status": "APPLIED_AND_VERIFIED",
+    "dataset_created": true,
+    "output_byte_integrity_verified": true,
+    "approved_for_final_benchmark": false,
+    "exclusion_manifest_sha256": "04c0b290fd374149cb878da82c51cdd6611c32f24a869c26d49c1999228b295c",
+    "bridge_candidates_sha256": "b4196d49374f51fa5d1245d1590a0c27bc2387f9261f0f328751520f0671a3f0"
+}
