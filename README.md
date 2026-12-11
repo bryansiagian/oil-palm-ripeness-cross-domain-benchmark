@@ -178,6 +178,10 @@ M5's conservative risk-component policy retains **10,418 images** and **16,836 b
 
 See [Final Dataset Validation Report](docs/dataset_validation_report.md) for methodology, exclusions, and limitations. Zero known retained leakage edges does not guarantee absence of undetected leakage.
 
+## Model-Specific Dataset Formats
+
+Use `data/processed/benchmark_final/` for YOLOv8 and YOLO11, and `data/processed/benchmark_coco/` for RF-DETR. Both formats contain identical image samples and equivalent bounding boxes. See [Format Conversion](docs/format_conversion.md) for setup, class IDs, and verification.
+
 ## Models
 
 The following object detection models are planned
@@ -432,7 +436,7 @@ be backed up before rerunning preprocessing scripts.
 | M3 | Dataset 1 and Dataset 2 Preprocessing | Completed |
 | M4 | Dataset 3 Annotation and Preprocessing | Completed |
 | M5 | Dataset Validation and Leakage Detection | Completed |
-| M6 | YOLO and COCO Format Conversion | Pending |
+| M6 | YOLO and COCO Format Conversion | Completed |
 | M7 | Experimental Split and LODO Setup | Pending |
 | M8 | Evaluation Pipeline | Pending |
 | M9 | Model Integration | Pending |
@@ -451,7 +455,7 @@ be backed up before rerunning preprocessing scripts.
 - [x] Final validation of all processed datasets.
 - [x] Near-duplicate review and leakage mitigation.
 - [ ] Final experimental dataset preparation.
-- [ ] Model-specific annotation conversion.
+- [x] Model-specific annotation conversion.
 - [ ] Final benchmark experiments.
 
 ## Known Limitations
