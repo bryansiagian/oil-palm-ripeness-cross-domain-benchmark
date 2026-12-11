@@ -1,0 +1,114 @@
+{
+  "stage": "M6",
+  "status": "CONVERTED_AND_VERIFIED",
+  "source": "data/processed/benchmark_final",
+  "destination": "data/processed/benchmark_coco",
+  "input_artifact_sha256": {
+    "results/validation/benchmark_final_summary.json": "2ee164d8398e43c97ecb38504c659f9651bdb6d1120cfd3d821682714cdf4be5",
+    "results/validation/review_dataset_snapshot.csv": "c6d2d98a1bce4c8e60453adfa83ec846f7801783edae1eb13a79124cddd0d685",
+    "results/validation/benchmark_final_exclusions.csv": "14bea7beda1ff76219491d3110627163e88ee1df587400eed40379759a79e508"
+  },
+  "class_mapping": [
+    {
+      "name": "Unripe",
+      "yolo_id": 0,
+      "coco_id": 1
+    },
+    {
+      "name": "Ripe",
+      "yolo_id": 1,
+      "coco_id": 2
+    }
+  ],
+  "datasets": {
+    "dataset1": {
+      "train": {
+        "images": 1276,
+        "objects": 2595,
+        "unripe": 1232,
+        "ripe": 1363
+      },
+      "valid": {
+        "images": 480,
+        "objects": 1017,
+        "unripe": 520,
+        "ripe": 497
+      },
+      "test": {
+        "images": 265,
+        "objects": 512,
+        "unripe": 266,
+        "ripe": 246
+      }
+    },
+    "dataset2": {
+      "train": {
+        "images": 6075,
+        "objects": 9103,
+        "unripe": 6439,
+        "ripe": 2664
+      },
+      "valid": {
+        "images": 1337,
+        "objects": 2232,
+        "unripe": 1789,
+        "ripe": 443
+      },
+      "test": {
+        "images": 647,
+        "objects": 1029,
+        "unripe": 834,
+        "ripe": 195
+      }
+    },
+    "dataset3": {
+      "train": {
+        "images": 210,
+        "objects": 218,
+        "unripe": 97,
+        "ripe": 121
+      },
+      "valid": {
+        "images": 54,
+        "objects": 56,
+        "unripe": 25,
+        "ripe": 31
+      },
+      "test": {
+        "images": 74,
+        "objects": 74,
+        "unripe": 34,
+        "ripe": 40
+      }
+    }
+  },
+  "totals": {
+    "images": 10418,
+    "objects": 16836,
+    "unripe": 11236,
+    "ripe": 5600
+  },
+  "annotation_json_files": 9,
+  "coco_annotation_sha256": {
+    "data/processed/benchmark_coco/dataset1/train/_annotations.coco.json": "78031ddb4039de26efa79c647ba26595e5973a0b3767bec6e8911dcad0762f5c",
+    "data/processed/benchmark_coco/dataset1/valid/_annotations.coco.json": "866da2426f37f96b56e3f401751c32e973c353a51f925be1a7eba4cac7018499",
+    "data/processed/benchmark_coco/dataset1/test/_annotations.coco.json": "d41a8885d444c0676cf87a8f2c3f21aa747fa14065c198ea17509a3669b07f07",
+    "data/processed/benchmark_coco/dataset2/train/_annotations.coco.json": "654269a2048e2fa8fe3cc16e19e597d0c434fcf78b79fd414717cc574a8661b3",
+    "data/processed/benchmark_coco/dataset2/valid/_annotations.coco.json": "bee60d85a1da88ec920d59549cec4b55a141618c71b6933bf832f4ff3e8781f4",
+    "data/processed/benchmark_coco/dataset2/test/_annotations.coco.json": "71f835de05b773bf93a0e2eb381d50aa2bd468bf59a29ef03a90aa434eb09f88",
+    "data/processed/benchmark_coco/dataset3/train/_annotations.coco.json": "ac714f2561a5e277318bd5bc7ecf30d073595a2088457a99e7241ef929070584",
+    "data/processed/benchmark_coco/dataset3/valid/_annotations.coco.json": "c7c03009c5c7f22afed854ec8c1bd35a55ee62b6ad2d990dc95808ff315238a5",
+    "data/processed/benchmark_coco/dataset3/test/_annotations.coco.json": "c34b3bcc4312ae5f8b37bae414c644f5a193ff71d066d2b3a637f0c143f3bbd5"
+  },
+  "image_manifest_sha256": "22ffa567d218bba6cc4415d0d9edc8e21ce74e23bdcfb7d0504000c9f85f04e4",
+  "boundary_clipped_boxes": 2,
+  "max_normalized_roundtrip_error": 5.000444502911705e-13,
+  "roundtrip_tolerance": 1e-06,
+  "image_hashes_verified": true,
+  "source_labels_verified": true,
+  "split_membership_preserved": true,
+  "source_dataset_modified": false,
+  "approved_for_experiment_setup": true,
+  "approved_for_final_benchmark_training": false,
+  "model_loader_smoke_test_completed": false
+}
