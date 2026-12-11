@@ -1,0 +1,396 @@
+{
+    "stage": "M5_FINAL",
+    "policy": "conservative_risk_components_test_over_valid_over_train",
+    "source": "data/processed",
+    "first_pass_benchmark": "data/processed/benchmark",
+    "destination": "data/processed/benchmark_final",
+    "input_artifact_sha256": {
+        "results/validation/leakage_review_queue.csv": "af11a4e85bbcdb44e78ed53dda9924055f28a00cf13a5a5785172b4bbdf05ee7",
+        "results/validation/perceptual_hashes.csv": "7e7f063cf05868edb9a7bf5619ffce5070380d8ef039329a2f5f036f24b37ca5",
+        "results/validation/leakage_analysis_summary.json": "2b7b418a0072bbda82952addc66bbc8745e17172688d8f1a761e4e626374a4c9",
+        "results/validation/leakage_review_decisions.csv": "ff61404003277331b36d804c5cf58037c13db54d45184cb16cdccc7c7e4a9fdf",
+        "results/validation/annotation_validation_summary.json": "2687929683e1c08ce1e8a20572f5ad40ff398ecd78e6c7d945736352721556e2",
+        "results/validation/confirmed_leakage_pairs.csv": "0dcfef0857448f2631a3c22a6371e5770138a84a2d58384ed1c169b4c88ee3f5",
+        "results/validation/review_dataset_snapshot.csv": "c6d2d98a1bce4c8e60453adfa83ec846f7801783edae1eb13a79124cddd0d685",
+        "results/validation/final_review_summary.json": "1f553e5690ceaecdc43e6cf5b8f54efd2bf4868d46a1d79dcd82993b19131784",
+        "results/validation/leakage_mitigation_summary.json": "2eb793ab525ecc2540aed90a78fad58a2166337b411206f89331a24b46699cad",
+        "results/validation/leakage_exclusion_manifest.csv": "04c0b290fd374149cb878da82c51cdd6611c32f24a869c26d49c1999228b295c",
+        "results/validation/leakage_bridge_candidates.csv": "b4196d49374f51fa5d1245d1590a0c27bc2387f9261f0f328751520f0671a3f0"
+    },
+    "source_structure_status": {
+        "dataset1": "PASSED",
+        "dataset2": "PASSED",
+        "dataset3": "PASSED"
+    },
+    "totals": {
+        "confirmed_pairs": 778,
+        "same_split_risk_edges": 3580,
+        "first_pass_confirmed_components": 370,
+        "mixed_split_risk_components": 332,
+        "first_pass_excluded_images": 660,
+        "first_pass_bridge_pairs": 182,
+        "additional_risk_excluded_images": 227,
+        "remaining_confirmed_cross_split_pairs": 0,
+        "remaining_same_split_bridges": 0,
+        "rejected_pairs_inside_risk_components": 19,
+        "rejected_pairs_inside_first_pass_components": 0,
+        "test_images_excluded": 0,
+        "before": {
+            "images": 11305,
+            "objects": 18618,
+            "unripe": 12138,
+            "ripe": 6480
+        },
+        "excluded": {
+            "images": 887,
+            "objects": 1782,
+            "unripe": 902,
+            "ripe": 880
+        },
+        "after": {
+            "images": 10418,
+            "objects": 16836,
+            "unripe": 11236,
+            "ripe": 5600
+        },
+        "retention_percent": 92.1539
+    },
+    "datasets": {
+        "dataset1": {
+            "train": {
+                "before": {
+                    "images": 2046,
+                    "objects": 4147,
+                    "unripe": 2005,
+                    "ripe": 2142
+                },
+                "excluded": {
+                    "images": 770,
+                    "objects": 1552,
+                    "unripe": 773,
+                    "ripe": 779
+                },
+                "after": {
+                    "images": 1276,
+                    "objects": 2595,
+                    "unripe": 1232,
+                    "ripe": 1363
+                },
+                "image_retention_percent": 62.37,
+                "additional_risk_excluded_images": 199
+            },
+            "valid": {
+                "before": {
+                    "images": 578,
+                    "objects": 1227,
+                    "unripe": 642,
+                    "ripe": 585
+                },
+                "excluded": {
+                    "images": 98,
+                    "objects": 210,
+                    "unripe": 122,
+                    "ripe": 88
+                },
+                "after": {
+                    "images": 480,
+                    "objects": 1017,
+                    "unripe": 520,
+                    "ripe": 497
+                },
+                "image_retention_percent": 83.04,
+                "additional_risk_excluded_images": 27
+            },
+            "test": {
+                "before": {
+                    "images": 265,
+                    "objects": 512,
+                    "unripe": 266,
+                    "ripe": 246
+                },
+                "excluded": {
+                    "images": 0,
+                    "objects": 0,
+                    "unripe": 0,
+                    "ripe": 0
+                },
+                "after": {
+                    "images": 265,
+                    "objects": 512,
+                    "unripe": 266,
+                    "ripe": 246
+                },
+                "image_retention_percent": 100.0,
+                "additional_risk_excluded_images": 0
+            }
+        },
+        "dataset2": {
+            "train": {
+                "before": {
+                    "images": 6080,
+                    "objects": 9108,
+                    "unripe": 6439,
+                    "ripe": 2669
+                },
+                "excluded": {
+                    "images": 5,
+                    "objects": 5,
+                    "unripe": 0,
+                    "ripe": 5
+                },
+                "after": {
+                    "images": 6075,
+                    "objects": 9103,
+                    "unripe": 6439,
+                    "ripe": 2664
+                },
+                "image_retention_percent": 99.92,
+                "additional_risk_excluded_images": 0
+            },
+            "valid": {
+                "before": {
+                    "images": 1337,
+                    "objects": 2232,
+                    "unripe": 1789,
+                    "ripe": 443
+                },
+                "excluded": {
+                    "images": 0,
+                    "objects": 0,
+                    "unripe": 0,
+                    "ripe": 0
+                },
+                "after": {
+                    "images": 1337,
+                    "objects": 2232,
+                    "unripe": 1789,
+                    "ripe": 443
+                },
+                "image_retention_percent": 100.0,
+                "additional_risk_excluded_images": 0
+            },
+            "test": {
+                "before": {
+                    "images": 647,
+                    "objects": 1029,
+                    "unripe": 834,
+                    "ripe": 195
+                },
+                "excluded": {
+                    "images": 0,
+                    "objects": 0,
+                    "unripe": 0,
+                    "ripe": 0
+                },
+                "after": {
+                    "images": 647,
+                    "objects": 1029,
+                    "unripe": 834,
+                    "ripe": 195
+                },
+                "image_retention_percent": 100.0,
+                "additional_risk_excluded_images": 0
+            }
+        },
+        "dataset3": {
+            "train": {
+                "before": {
+                    "images": 222,
+                    "objects": 231,
+                    "unripe": 103,
+                    "ripe": 128
+                },
+                "excluded": {
+                    "images": 12,
+                    "objects": 13,
+                    "unripe": 6,
+                    "ripe": 7
+                },
+                "after": {
+                    "images": 210,
+                    "objects": 218,
+                    "unripe": 97,
+                    "ripe": 121
+                },
+                "image_retention_percent": 94.59,
+                "additional_risk_excluded_images": 0
+            },
+            "valid": {
+                "before": {
+                    "images": 56,
+                    "objects": 58,
+                    "unripe": 26,
+                    "ripe": 32
+                },
+                "excluded": {
+                    "images": 2,
+                    "objects": 2,
+                    "unripe": 1,
+                    "ripe": 1
+                },
+                "after": {
+                    "images": 54,
+                    "objects": 56,
+                    "unripe": 25,
+                    "ripe": 31
+                },
+                "image_retention_percent": 96.43,
+                "additional_risk_excluded_images": 1
+            },
+            "test": {
+                "before": {
+                    "images": 74,
+                    "objects": 74,
+                    "unripe": 34,
+                    "ripe": 40
+                },
+                "excluded": {
+                    "images": 0,
+                    "objects": 0,
+                    "unripe": 0,
+                    "ripe": 0
+                },
+                "after": {
+                    "images": 74,
+                    "objects": 74,
+                    "unripe": 34,
+                    "ripe": 40
+                },
+                "image_retention_percent": 100.0,
+                "additional_risk_excluded_images": 0
+            }
+        }
+    },
+    "source_dataset_modified": false,
+    "first_pass_benchmark_modified": false,
+    "review_decisions_modified": false,
+    "limitations": [
+        "Same-split candidate edges are conservatively grouped, not manually confirmed duplicates.",
+        "This policy can exclude genuinely distinct images connected by false-positive risk edges.",
+        "Rejected pairs are not direct graph edges; indirect risk connections do not establish identity.",
+        "pHash is not rotation invariant and may miss crops or correlated video frames.",
+        "Zero residual known edges does not prove absence of all leakage; capture provenance should be considered in M7.",
+        "Test samples are retained from the eligible preprocessed splits; no test image is excluded by this policy.",
+        "Dataset 1 class mapping and source-count discrepancies remain documented limitations."
+    ],
+    "status": "FINALIZED_AND_VERIFIED",
+    "output_byte_integrity_verified": true,
+    "approved_for_format_conversion": true,
+    "approved_for_final_benchmark_training": false,
+    "local_visual_preview_samples": [
+        {
+            "dataset": "dataset1",
+            "split": "train",
+            "target_class": "Unripe",
+            "image_path": "data/processed/dataset1/train/images/framementah17--25-_png.rf.09ae21f38023868a3ff6d038f8e4a757.jpg"
+        },
+        {
+            "dataset": "dataset1",
+            "split": "train",
+            "target_class": "Ripe",
+            "image_path": "data/processed/dataset1/train/images/frame10kombinasi--206-_png.rf.cf30c88f953aa36e63a178ec4614de8e.jpg"
+        },
+        {
+            "dataset": "dataset1",
+            "split": "valid",
+            "target_class": "Unripe",
+            "image_path": "data/processed/dataset1/valid/images/framementah7--25-_png.rf.a58f7cbe6331d22bfe4b7f6906d1fad8.jpg"
+        },
+        {
+            "dataset": "dataset1",
+            "split": "valid",
+            "target_class": "Ripe",
+            "image_path": "data/processed/dataset1/valid/images/framesawit21--19-_png.rf.3ca86c86df9d25062511166e14f65293.jpg"
+        },
+        {
+            "dataset": "dataset1",
+            "split": "test",
+            "target_class": "Unripe",
+            "image_path": "data/processed/dataset1/test/images/framesawit16--15-_png.rf.cabb31fe06f9fdd06c703fecbfd72cba.jpg"
+        },
+        {
+            "dataset": "dataset1",
+            "split": "test",
+            "target_class": "Ripe",
+            "image_path": "data/processed/dataset1/test/images/framesawit37--8-_png.rf.4649d13ccff13caa3c9817ffefd4b5e7.jpg"
+        },
+        {
+            "dataset": "dataset2",
+            "split": "train",
+            "target_class": "Unripe",
+            "image_path": "data/processed/dataset2/train/images/frame_6123_png.rf.c7c64277207adb5ae8debbd63921f453.jpg"
+        },
+        {
+            "dataset": "dataset2",
+            "split": "train",
+            "target_class": "Ripe",
+            "image_path": "data/processed/dataset2/train/images/frame_2520_jpg.rf.5dfb5958e9e2c9509f8b42d65a0abb93.jpg"
+        },
+        {
+            "dataset": "dataset2",
+            "split": "valid",
+            "target_class": "Unripe",
+            "image_path": "data/processed/dataset2/valid/images/frame_007290_png_jpg.rf.315634d0bec433ef6e32baa0ba0129f4.jpg"
+        },
+        {
+            "dataset": "dataset2",
+            "split": "valid",
+            "target_class": "Ripe",
+            "image_path": "data/processed/dataset2/valid/images/frame_000627_png_jpg.rf.9e642c412f6b0cff923b3233a7c8d96a.jpg"
+        },
+        {
+            "dataset": "dataset2",
+            "split": "test",
+            "target_class": "Unripe",
+            "image_path": "data/processed/dataset2/test/images/frame_001160_PNG_jpg.rf.9f6d40fc6e1dfb7aacae2ca5dd35e5b9.jpg"
+        },
+        {
+            "dataset": "dataset2",
+            "split": "test",
+            "target_class": "Ripe",
+            "image_path": "data/processed/dataset2/test/images/frame_007082_png_jpg.rf.c060d71d37ba1de7b731d136246847c4.jpg"
+        },
+        {
+            "dataset": "dataset3",
+            "split": "train",
+            "target_class": "Unripe",
+            "image_path": "data/processed/dataset3/train/images/d3_train_0264.jpg"
+        },
+        {
+            "dataset": "dataset3",
+            "split": "train",
+            "target_class": "Ripe",
+            "image_path": "data/processed/dataset3/train/images/d3_train_0096.jpg"
+        },
+        {
+            "dataset": "dataset3",
+            "split": "valid",
+            "target_class": "Unripe",
+            "image_path": "data/processed/dataset3/valid/images/d3_train_0237.jpg"
+        },
+        {
+            "dataset": "dataset3",
+            "split": "valid",
+            "target_class": "Ripe",
+            "image_path": "data/processed/dataset3/valid/images/d3_train_0093.jpg"
+        },
+        {
+            "dataset": "dataset3",
+            "split": "test",
+            "target_class": "Unripe",
+            "image_path": "data/processed/dataset3/test/images/d3_test_0051.jpg"
+        },
+        {
+            "dataset": "dataset3",
+            "split": "test",
+            "target_class": "Ripe",
+            "image_path": "data/processed/dataset3/test/images/d3_test_0035.jpg"
+        }
+    ],
+    "output_artifact_sha256": {
+        "results/validation/benchmark_final_exclusions.csv": "14bea7beda1ff76219491d3110627163e88ee1df587400eed40379759a79e508",
+        "results/validation/benchmark_final_distribution.svg": "85cb7912e47e774225d80f28d4b37af70481c9acc9eb2358783b516e48e18d52",
+        "docs/dataset_validation_report.md": "645ccb08c1589d1b0f8517c398e752fa0464f42648c3d9339784634a88fa738f",
+        "README.md": "3d819f83a6741abfcb259564a0f1ddf27091dd6d341d2d887f5c089124c8bef7"
+    }
+}
