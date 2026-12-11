@@ -1,0 +1,328 @@
+{
+  "stage": "M7",
+  "protocol_version": "1.0",
+  "models": [
+    "rfdetr",
+    "yolo11",
+    "yolov8"
+  ],
+  "class_mapping": [
+    {
+      "name": "Unripe",
+      "yolo_id": 0,
+      "coco_id": 1
+    },
+    {
+      "name": "Ripe",
+      "yolo_id": 1,
+      "coco_id": 2
+    }
+  ],
+  "split_policy": "preserve_M5_image_splits",
+  "fit_test_isolation": "source train/valid only; explicit test matrix",
+  "checkpoint_selection": "source validation mAP50-95",
+  "default_seed": 42,
+  "model_variants_and_training_budget": "to be pinned in M9",
+  "training_configurations": [
+    {
+      "training_id": "single_d1",
+      "source_domains": [
+        "dataset1"
+      ],
+      "held_out_domain": null,
+      "train": {
+        "images": 1276,
+        "objects": 2595,
+        "unripe": 1232,
+        "ripe": 1363
+      },
+      "valid": {
+        "images": 480,
+        "objects": 1017,
+        "unripe": 520,
+        "ripe": 497
+      },
+      "yolo_data": "data/processed/benchmark_experiments/single_d1/yolo/data.yaml",
+      "rfdetr_dataset_dir": "data/processed/benchmark_experiments/single_d1/coco",
+      "training_test_split_present": false,
+      "checkpoint_selection": "source validation mAP50-95 only"
+    },
+    {
+      "training_id": "lodo_d1",
+      "source_domains": [
+        "dataset2",
+        "dataset3"
+      ],
+      "held_out_domain": "dataset1",
+      "train": {
+        "images": 6285,
+        "objects": 9321,
+        "unripe": 6536,
+        "ripe": 2785
+      },
+      "valid": {
+        "images": 1391,
+        "objects": 2288,
+        "unripe": 1814,
+        "ripe": 474
+      },
+      "yolo_data": "data/processed/benchmark_experiments/lodo_d1/yolo/data.yaml",
+      "rfdetr_dataset_dir": "data/processed/benchmark_experiments/lodo_d1/coco",
+      "training_test_split_present": false,
+      "checkpoint_selection": "source validation mAP50-95 only"
+    },
+    {
+      "training_id": "single_d2",
+      "source_domains": [
+        "dataset2"
+      ],
+      "held_out_domain": null,
+      "train": {
+        "images": 6075,
+        "objects": 9103,
+        "unripe": 6439,
+        "ripe": 2664
+      },
+      "valid": {
+        "images": 1337,
+        "objects": 2232,
+        "unripe": 1789,
+        "ripe": 443
+      },
+      "yolo_data": "data/processed/benchmark_experiments/single_d2/yolo/data.yaml",
+      "rfdetr_dataset_dir": "data/processed/benchmark_experiments/single_d2/coco",
+      "training_test_split_present": false,
+      "checkpoint_selection": "source validation mAP50-95 only"
+    },
+    {
+      "training_id": "lodo_d2",
+      "source_domains": [
+        "dataset1",
+        "dataset3"
+      ],
+      "held_out_domain": "dataset2",
+      "train": {
+        "images": 1486,
+        "objects": 2813,
+        "unripe": 1329,
+        "ripe": 1484
+      },
+      "valid": {
+        "images": 534,
+        "objects": 1073,
+        "unripe": 545,
+        "ripe": 528
+      },
+      "yolo_data": "data/processed/benchmark_experiments/lodo_d2/yolo/data.yaml",
+      "rfdetr_dataset_dir": "data/processed/benchmark_experiments/lodo_d2/coco",
+      "training_test_split_present": false,
+      "checkpoint_selection": "source validation mAP50-95 only"
+    },
+    {
+      "training_id": "single_d3",
+      "source_domains": [
+        "dataset3"
+      ],
+      "held_out_domain": null,
+      "train": {
+        "images": 210,
+        "objects": 218,
+        "unripe": 97,
+        "ripe": 121
+      },
+      "valid": {
+        "images": 54,
+        "objects": 56,
+        "unripe": 25,
+        "ripe": 31
+      },
+      "yolo_data": "data/processed/benchmark_experiments/single_d3/yolo/data.yaml",
+      "rfdetr_dataset_dir": "data/processed/benchmark_experiments/single_d3/coco",
+      "training_test_split_present": false,
+      "checkpoint_selection": "source validation mAP50-95 only"
+    },
+    {
+      "training_id": "lodo_d3",
+      "source_domains": [
+        "dataset1",
+        "dataset2"
+      ],
+      "held_out_domain": "dataset3",
+      "train": {
+        "images": 7351,
+        "objects": 11698,
+        "unripe": 7671,
+        "ripe": 4027
+      },
+      "valid": {
+        "images": 1817,
+        "objects": 3249,
+        "unripe": 2309,
+        "ripe": 940
+      },
+      "yolo_data": "data/processed/benchmark_experiments/lodo_d3/yolo/data.yaml",
+      "rfdetr_dataset_dir": "data/processed/benchmark_experiments/lodo_d3/coco",
+      "training_test_split_present": false,
+      "checkpoint_selection": "source validation mAP50-95 only"
+    }
+  ],
+  "evaluations": [
+    {
+      "evaluation_id": "single_d1_test_d1",
+      "training_id": "single_d1",
+      "evaluation_type": "in_domain",
+      "target_domain": "dataset1",
+      "test_images": 265,
+      "test_objects": 512,
+      "test_unripe": 266,
+      "test_ripe": 246,
+      "test_yolo_images": "data/processed/benchmark_final/dataset1/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset1/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset1/test/_annotations.coco.json"
+    },
+    {
+      "evaluation_id": "single_d1_test_d2",
+      "training_id": "single_d1",
+      "evaluation_type": "cross_domain",
+      "target_domain": "dataset2",
+      "test_images": 647,
+      "test_objects": 1029,
+      "test_unripe": 834,
+      "test_ripe": 195,
+      "test_yolo_images": "data/processed/benchmark_final/dataset2/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset2/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset2/test/_annotations.coco.json"
+    },
+    {
+      "evaluation_id": "single_d1_test_d3",
+      "training_id": "single_d1",
+      "evaluation_type": "cross_domain",
+      "target_domain": "dataset3",
+      "test_images": 74,
+      "test_objects": 74,
+      "test_unripe": 34,
+      "test_ripe": 40,
+      "test_yolo_images": "data/processed/benchmark_final/dataset3/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset3/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset3/test/_annotations.coco.json"
+    },
+    {
+      "evaluation_id": "lodo_d1_test_d1",
+      "training_id": "lodo_d1",
+      "evaluation_type": "lodo",
+      "target_domain": "dataset1",
+      "test_images": 265,
+      "test_objects": 512,
+      "test_unripe": 266,
+      "test_ripe": 246,
+      "test_yolo_images": "data/processed/benchmark_final/dataset1/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset1/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset1/test/_annotations.coco.json"
+    },
+    {
+      "evaluation_id": "single_d2_test_d1",
+      "training_id": "single_d2",
+      "evaluation_type": "cross_domain",
+      "target_domain": "dataset1",
+      "test_images": 265,
+      "test_objects": 512,
+      "test_unripe": 266,
+      "test_ripe": 246,
+      "test_yolo_images": "data/processed/benchmark_final/dataset1/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset1/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset1/test/_annotations.coco.json"
+    },
+    {
+      "evaluation_id": "single_d2_test_d2",
+      "training_id": "single_d2",
+      "evaluation_type": "in_domain",
+      "target_domain": "dataset2",
+      "test_images": 647,
+      "test_objects": 1029,
+      "test_unripe": 834,
+      "test_ripe": 195,
+      "test_yolo_images": "data/processed/benchmark_final/dataset2/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset2/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset2/test/_annotations.coco.json"
+    },
+    {
+      "evaluation_id": "single_d2_test_d3",
+      "training_id": "single_d2",
+      "evaluation_type": "cross_domain",
+      "target_domain": "dataset3",
+      "test_images": 74,
+      "test_objects": 74,
+      "test_unripe": 34,
+      "test_ripe": 40,
+      "test_yolo_images": "data/processed/benchmark_final/dataset3/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset3/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset3/test/_annotations.coco.json"
+    },
+    {
+      "evaluation_id": "lodo_d2_test_d2",
+      "training_id": "lodo_d2",
+      "evaluation_type": "lodo",
+      "target_domain": "dataset2",
+      "test_images": 647,
+      "test_objects": 1029,
+      "test_unripe": 834,
+      "test_ripe": 195,
+      "test_yolo_images": "data/processed/benchmark_final/dataset2/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset2/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset2/test/_annotations.coco.json"
+    },
+    {
+      "evaluation_id": "single_d3_test_d1",
+      "training_id": "single_d3",
+      "evaluation_type": "cross_domain",
+      "target_domain": "dataset1",
+      "test_images": 265,
+      "test_objects": 512,
+      "test_unripe": 266,
+      "test_ripe": 246,
+      "test_yolo_images": "data/processed/benchmark_final/dataset1/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset1/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset1/test/_annotations.coco.json"
+    },
+    {
+      "evaluation_id": "single_d3_test_d2",
+      "training_id": "single_d3",
+      "evaluation_type": "cross_domain",
+      "target_domain": "dataset2",
+      "test_images": 647,
+      "test_objects": 1029,
+      "test_unripe": 834,
+      "test_ripe": 195,
+      "test_yolo_images": "data/processed/benchmark_final/dataset2/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset2/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset2/test/_annotations.coco.json"
+    },
+    {
+      "evaluation_id": "single_d3_test_d3",
+      "training_id": "single_d3",
+      "evaluation_type": "in_domain",
+      "target_domain": "dataset3",
+      "test_images": 74,
+      "test_objects": 74,
+      "test_unripe": 34,
+      "test_ripe": 40,
+      "test_yolo_images": "data/processed/benchmark_final/dataset3/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset3/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset3/test/_annotations.coco.json"
+    },
+    {
+      "evaluation_id": "lodo_d3_test_d3",
+      "training_id": "lodo_d3",
+      "evaluation_type": "lodo",
+      "target_domain": "dataset3",
+      "test_images": 74,
+      "test_objects": 74,
+      "test_unripe": 34,
+      "test_ripe": 40,
+      "test_yolo_images": "data/processed/benchmark_final/dataset3/test/images",
+      "test_yolo_labels": "data/processed/benchmark_final/dataset3/test/labels",
+      "test_coco_annotations": "data/processed/benchmark_coco/dataset3/test/_annotations.coco.json"
+    }
+  ],
+  "capture_group_independence_established": false
+}
