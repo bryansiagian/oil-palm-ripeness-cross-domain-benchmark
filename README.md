@@ -233,6 +233,10 @@ model training, validation, or hyperparameter selection.
 The final experimental protocol will be established
 after dataset validation and leakage mitigation.
 
+## Fixed Experimental Protocol
+
+Six source-only training configurations and twelve test evaluation cases per architecture are defined in [Experimental Protocol](docs/experimental_protocol.md). The image-level splits are preserved; capture-level independence is not established. Use the explicit evaluation matrix for held-out testing.
+
 ## Evaluation Metrics
 
 | Metric | Description |
@@ -437,7 +441,7 @@ be backed up before rerunning preprocessing scripts.
 | M4 | Dataset 3 Annotation and Preprocessing | Completed |
 | M5 | Dataset Validation and Leakage Detection | Completed |
 | M6 | YOLO and COCO Format Conversion | Completed |
-| M7 | Experimental Split and LODO Setup | Pending |
+| M7 | Experimental Split and LODO Setup | Completed |
 | M8 | Evaluation Pipeline | Pending |
 | M9 | Model Integration | Pending |
 | M10 | Final Benchmark and Analysis | Pending |
@@ -454,7 +458,7 @@ be backed up before rerunning preprocessing scripts.
 - [x] Dataset 3 preprocessing.
 - [x] Final validation of all processed datasets.
 - [x] Near-duplicate review and leakage mitigation.
-- [ ] Final experimental dataset preparation.
+- [x] Final experimental dataset preparation.
 - [x] Model-specific annotation conversion.
 - [ ] Final benchmark experiments.
 

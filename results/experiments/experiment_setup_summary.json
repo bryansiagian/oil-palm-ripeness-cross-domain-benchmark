@@ -1,0 +1,38 @@
+{
+  "stage": "M7",
+  "status": "EXPERIMENTS_PREPARED_AND_VERIFIED",
+  "input_artifact_lf_sha256": {
+    "results/conversion/format_conversion_summary.json": "f222dd011fd36de97d28bbc46b9a65d8e682d67f5bc342346fd70e5e637c2cf7",
+    "results/conversion/image_manifest.csv": "22ffa567d218bba6cc4415d0d9edc8e21ce74e23bdcfb7d0504000c9f85f04e4"
+  },
+  "unique_benchmark_totals": {
+    "images": 10418,
+    "objects": 16836,
+    "unripe": 11236,
+    "ripe": 5600
+  },
+  "training_configurations_per_architecture": 6,
+  "evaluation_cases_per_architecture": 12,
+  "evaluation_type_counts": {
+    "in_domain": 3,
+    "cross_domain": 6,
+    "lodo": 3
+  },
+  "training_runs_three_models_one_seed": 18,
+  "evaluation_runs_three_models_one_seed": 36,
+  "source_only_train_valid": true,
+  "test_in_training_views": false,
+  "fit_test_exact_hash_overlap": 0,
+  "capture_group_independence_established": false,
+  "dataset1_mixed_filename_proxy_groups": 63,
+  "model_loader_smoke_test_completed": false,
+  "source_dataset_modified": false,
+  "approved_for_evaluation_pipeline": true,
+  "approved_for_final_benchmark_training": false,
+  "output_artifact_sha256": {
+    "configs/experiments/benchmark_protocol.json": "29aea8cf0b61f437c137f89896467ae2e1307c89d37d4f00554615ba12b140f4",
+    "results/experiments/capture_provenance_audit.json": "ae3c3d13afa8a0b503eb279e89006abe1bc1bbcfc966266cbf2a3cc01a904bb2",
+    "results/experiments/evaluation_matrix.csv": "2a9f59a6f6593224281054d4fd876abb7993c8d4bbbac2d17e1f001207cec546",
+    "docs/experimental_protocol.md": "9fb997e6121b92acbdf980614dfa98020e9875dab739db1836af62948f7b249d"
+  }
+}

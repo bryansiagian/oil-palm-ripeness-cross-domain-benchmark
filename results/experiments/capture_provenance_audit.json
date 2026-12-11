@@ -1,0 +1,339 @@
+{
+  "status": "PROXY_AUDIT_COMPLETED",
+  "verified_capture_ids_available": false,
+  "dataset1": {
+    "method": "filename prefix before -- followed by frame number (unverified capture proxy)",
+    "proxy_groups": 63,
+    "mixed_split_proxy_groups": 63,
+    "unparsed_images": 0,
+    "mixed_groups": {
+      "frame10": {
+        "train": 28,
+        "valid": 7,
+        "test": 7
+      },
+      "frame10kombinasi": {
+        "train": 154,
+        "valid": 46,
+        "test": 32
+      },
+      "frame7": {
+        "train": 23,
+        "valid": 3,
+        "test": 1
+      },
+      "frame8": {
+        "train": 15,
+        "valid": 6,
+        "test": 5
+      },
+      "frame9": {
+        "train": 11,
+        "valid": 6,
+        "test": 3
+      },
+      "frame9kombinasi": {
+        "train": 85,
+        "valid": 39,
+        "test": 33
+      },
+      "framementah10": {
+        "train": 16,
+        "valid": 9,
+        "test": 2
+      },
+      "framementah11": {
+        "train": 13,
+        "valid": 5,
+        "test": 4
+      },
+      "framementah12": {
+        "train": 18,
+        "valid": 8,
+        "test": 2
+      },
+      "framementah13": {
+        "train": 11,
+        "valid": 5,
+        "test": 2
+      },
+      "framementah14": {
+        "train": 14,
+        "valid": 9,
+        "test": 2
+      },
+      "framementah15": {
+        "train": 21,
+        "valid": 6,
+        "test": 2
+      },
+      "framementah16": {
+        "train": 7,
+        "valid": 3,
+        "test": 3
+      },
+      "framementah17": {
+        "train": 18,
+        "valid": 6,
+        "test": 3
+      },
+      "framementah18": {
+        "train": 16,
+        "valid": 6
+      },
+      "framementah19": {
+        "train": 22,
+        "valid": 7,
+        "test": 3
+      },
+      "framementah20": {
+        "train": 8,
+        "valid": 5,
+        "test": 5
+      },
+      "framementah21": {
+        "train": 12,
+        "valid": 7,
+        "test": 3
+      },
+      "framementah22": {
+        "train": 14,
+        "valid": 4,
+        "test": 2
+      },
+      "framementah23": {
+        "train": 17,
+        "valid": 6,
+        "test": 2
+      },
+      "framementah3": {
+        "train": 28,
+        "valid": 8,
+        "test": 1
+      },
+      "framementah4": {
+        "train": 18,
+        "valid": 10,
+        "test": 3
+      },
+      "framementah6": {
+        "train": 9,
+        "valid": 3,
+        "test": 1
+      },
+      "framementah7": {
+        "train": 19,
+        "valid": 7,
+        "test": 3
+      },
+      "framementah8": {
+        "train": 20,
+        "valid": 8,
+        "test": 5
+      },
+      "framementah9": {
+        "train": 18,
+        "valid": 8,
+        "test": 6
+      },
+      "framesawit1": {
+        "train": 13,
+        "valid": 5,
+        "test": 2
+      },
+      "framesawit10": {
+        "train": 27,
+        "valid": 3,
+        "test": 4
+      },
+      "framesawit11": {
+        "train": 22,
+        "valid": 9,
+        "test": 6
+      },
+      "framesawit13": {
+        "train": 17,
+        "valid": 6,
+        "test": 5
+      },
+      "framesawit14": {
+        "train": 25,
+        "valid": 7,
+        "test": 3
+      },
+      "framesawit15": {
+        "train": 19,
+        "valid": 11,
+        "test": 2
+      },
+      "framesawit16": {
+        "train": 10,
+        "valid": 13,
+        "test": 4
+      },
+      "framesawit17": {
+        "train": 18,
+        "valid": 8,
+        "test": 3
+      },
+      "framesawit18": {
+        "train": 18,
+        "valid": 13,
+        "test": 1
+      },
+      "framesawit19": {
+        "train": 7,
+        "valid": 7,
+        "test": 2
+      },
+      "framesawit2": {
+        "train": 17,
+        "valid": 7,
+        "test": 6
+      },
+      "framesawit20": {
+        "train": 24,
+        "valid": 10,
+        "test": 4
+      },
+      "framesawit21": {
+        "train": 12,
+        "valid": 8,
+        "test": 3
+      },
+      "framesawit22": {
+        "train": 22,
+        "valid": 4,
+        "test": 5
+      },
+      "framesawit23": {
+        "train": 7,
+        "valid": 7,
+        "test": 3
+      },
+      "framesawit25": {
+        "train": 20,
+        "valid": 3,
+        "test": 3
+      },
+      "framesawit26": {
+        "train": 13,
+        "valid": 6,
+        "test": 5
+      },
+      "framesawit27": {
+        "train": 24,
+        "valid": 9,
+        "test": 4
+      },
+      "framesawit28": {
+        "train": 10,
+        "valid": 3,
+        "test": 5
+      },
+      "framesawit29": {
+        "train": 25,
+        "valid": 4,
+        "test": 2
+      },
+      "framesawit3": {
+        "train": 24,
+        "valid": 5,
+        "test": 3
+      },
+      "framesawit30": {
+        "train": 20,
+        "valid": 3,
+        "test": 3
+      },
+      "framesawit31": {
+        "train": 14,
+        "valid": 4,
+        "test": 3
+      },
+      "framesawit32": {
+        "train": 16,
+        "valid": 7,
+        "test": 5
+      },
+      "framesawit33": {
+        "train": 13,
+        "valid": 2,
+        "test": 5
+      },
+      "framesawit34": {
+        "train": 17,
+        "valid": 8,
+        "test": 2
+      },
+      "framesawit35": {
+        "train": 17,
+        "valid": 3,
+        "test": 3
+      },
+      "framesawit36": {
+        "train": 13,
+        "valid": 8,
+        "test": 6
+      },
+      "framesawit37": {
+        "train": 18,
+        "valid": 6,
+        "test": 1
+      },
+      "framesawit4": {
+        "train": 14,
+        "valid": 2,
+        "test": 3
+      },
+      "framesawit41": {
+        "train": 23,
+        "valid": 12,
+        "test": 3
+      },
+      "framesawit42": {
+        "train": 18,
+        "valid": 8,
+        "test": 5
+      },
+      "framesawit5": {
+        "train": 14,
+        "valid": 7,
+        "test": 5
+      },
+      "framesawit6": {
+        "train": 12,
+        "valid": 6,
+        "test": 3
+      },
+      "framesawit7": {
+        "train": 12,
+        "valid": 8
+      },
+      "framesawit8": {
+        "train": 17,
+        "valid": 7,
+        "test": 4
+      },
+      "framesawit9": {
+        "train": 29,
+        "valid": 4,
+        "test": 4
+      }
+    },
+    "original_split_group_independence_established": false
+  },
+  "dataset2": {
+    "method": "generic frame indices; no verified video/tree mapping in M6 manifest",
+    "capture_group_independence_established": false
+  },
+  "dataset3": {
+    "method": "generated annotation filenames; no verified capture identity in M6 manifest",
+    "capture_group_independence_established": false
+  },
+  "policy": "Preserve M5 splits; report image-level results as such. Do not claim capture-disjoint in-domain generalization. If provenance becomes available, conduct a separate group-held-out sensitivity experiment before stronger claims.",
+  "sources": [
+    "https://doi.org/10.1038/s41597-023-01958-x",
+    "https://doi.org/10.1038/s41597-025-05227-x"
+  ]
+}
