@@ -166,6 +166,18 @@ the retained eligible samples.
 
 See the [Dataset 3 Preprocessing Report](docs/dataset3_preprocessing_report.md).
 
+## Final Benchmark Dataset
+
+M5's conservative risk-component policy retains **10,418 images** and **16,836 bounding boxes**. All eligible test images are preserved. Use `data/processed/benchmark_final/` for M6 and subsequent experiments.
+
+| Dataset | Train | Valid | Test | Total |
+|---|---:|---:|---:|---:|
+| dataset1 | 1276 | 480 | 265 | 2021 |
+| dataset2 | 6075 | 1337 | 647 | 8059 |
+| dataset3 | 210 | 54 | 74 | 338 |
+
+See [Final Dataset Validation Report](docs/dataset_validation_report.md) for methodology, exclusions, and limitations. Zero known retained leakage edges does not guarantee absence of undetected leakage.
+
 ## Models
 
 The following object detection models are planned
@@ -419,7 +431,7 @@ be backed up before rerunning preprocessing scripts.
 | M2 | Class Mapping and Documentation | Completed |
 | M3 | Dataset 1 and Dataset 2 Preprocessing | Completed |
 | M4 | Dataset 3 Annotation and Preprocessing | Completed |
-| M5 | Dataset Validation and Leakage Detection | In Progress |
+| M5 | Dataset Validation and Leakage Detection | Completed |
 | M6 | YOLO and COCO Format Conversion | Pending |
 | M7 | Experimental Split and LODO Setup | Pending |
 | M8 | Evaluation Pipeline | Pending |
@@ -436,8 +448,8 @@ be backed up before rerunning preprocessing scripts.
 - [x] Dataset 3 annotation correction and validation.
 - [x] Dataset 3 validation split preparation.
 - [x] Dataset 3 preprocessing.
-- [ ] Final validation of all processed datasets.
-- [ ] Near-duplicate review and leakage mitigation.
+- [x] Final validation of all processed datasets.
+- [x] Near-duplicate review and leakage mitigation.
 - [ ] Final experimental dataset preparation.
 - [ ] Model-specific annotation conversion.
 - [ ] Final benchmark experiments.
@@ -456,8 +468,8 @@ be backed up before rerunning preprocessing scripts.
   and Dataset 2.
 - Dataset 3 export images may differ in orientation
   and JPEG encoding from the original images.
-- Near-duplicate and correlated-image leakage assessment
-  is not yet complete.
+- Known candidate leakage has been mitigated under the documented
+  screening policy; undetected correlated frames and rotations remain possible.
 - Shared class names do not guarantee identical
   ripeness grading criteria across all domains.
 - Removing non-target-only images limits evaluation

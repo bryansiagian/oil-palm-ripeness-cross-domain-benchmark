@@ -1,0 +1,115 @@
+{
+    "validation_stage": "M5.4",
+    "validation_type": "near_duplicate_detection",
+    "hash_algorithm": "pHash",
+    "hash_size": 8,
+    "hash_bits": 64,
+    "highfreq_factor": 4,
+    "orientation_policy": "manual_exif_pixel_transformation",
+    "distance_metric": "Hamming distance",
+    "hamming_threshold": 8,
+    "requested_datasets": [
+        "dataset1",
+        "dataset2",
+        "dataset3"
+    ],
+    "datasets": {
+        "dataset1": {
+            "total_images": 2889,
+            "unique_perceptual_hashes": 2857,
+            "splits": {
+                "train": 2046,
+                "valid": 578,
+                "test": 265
+            },
+            "exif_orientation_distribution": {
+                "1": 2889
+            },
+            "orientation_corrected_images": 0
+        },
+        "dataset2": {
+            "total_images": 8064,
+            "unique_perceptual_hashes": 7908,
+            "splits": {
+                "train": 6080,
+                "valid": 1337,
+                "test": 647
+            },
+            "exif_orientation_distribution": {
+                "1": 8064
+            },
+            "orientation_corrected_images": 0
+        },
+        "dataset3": {
+            "total_images": 352,
+            "unique_perceptual_hashes": 344,
+            "splits": {
+                "train": 222,
+                "valid": 56,
+                "test": 74
+            },
+            "exif_orientation_distribution": {
+                "1": 352
+            },
+            "orientation_corrected_images": 0
+        }
+    },
+    "totals": {
+        "datasets_scanned": 3,
+        "total_images": 11305,
+        "unique_perceptual_hashes": 11109,
+        "orientation_corrected_images": 0,
+        "total_possible_pairs": 63895860,
+        "pairs_examined": 63895860,
+        "exact_duplicate_pairs_skipped": 0,
+        "perceptual_pairs_compared": 63895860,
+        "near_duplicate_candidate_pairs": 4441,
+        "unique_images_in_candidate_pairs": 3670,
+        "relationship_counts": {
+            "same_split": 3580,
+            "cross_split": 861,
+            "cross_dataset_same_split": 0,
+            "cross_dataset_cross_split": 0
+        },
+        "similarity_counts": {
+            "identical_perceptual_hash": 259,
+            "very_high_similarity": 1525,
+            "high_similarity": 2657,
+            "moderate_similarity": 0
+        },
+        "distance_distribution": {
+            "0": 259,
+            "1": 0,
+            "2": 602,
+            "3": 0,
+            "4": 923,
+            "5": 0,
+            "6": 1124,
+            "7": 0,
+            "8": 1533
+        },
+        "dataset_pair_counts": {
+            "dataset1|dataset1": 1855,
+            "dataset2|dataset2": 2558,
+            "dataset3|dataset3": 28
+        },
+        "potential_leakage_candidate_pairs": 861
+    },
+    "confirmed_near_duplicates": null,
+    "confirmed_leakage_pairs": null,
+    "dataset_modified": false,
+    "duplicates_removed": 0,
+    "scan_status": "COMPLETED",
+    "validation_status": "REVIEW_REQUIRED",
+    "manual_review": "PENDING",
+    "leakage_mitigation": "PENDING",
+    "elapsed_seconds": 103.18,
+    "limitations": [
+        "Perceptual hash similarity does not prove that two images are duplicates.",
+        "The threshold is a screening parameter, not a universal standard.",
+        "EXIF normalization corrects metadata-based orientation but is not rotation-invariant.",
+        "Cropping, rotation, and major visual changes may not be detected.",
+        "Hash similarity percentage is not a probability of visual duplication.",
+        "No images or annotations are modified by this script."
+    ]
+}

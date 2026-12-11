@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360">
+<rect width="880" height="360" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#172033">
+<text x="24" y="32" font-size="20" font-weight="bold">Dataset retention by domain</text>
+<text x="24" y="55" font-size="12">Original processed images vs conservative benchmark images</text>
+<rect x="24" y="72" width="14" height="12" fill="#a6b2c2"/><text x="44" y="83" font-size="12">Before</text>
+<rect x="130" y="72" width="14" height="12" fill="#246b91"/><text x="150" y="83" font-size="12">After</text>
+<text x="24" y="122" font-size="14">dataset1</text>
+<rect x="128" y="104" width="222.1" height="18" fill="#a6b2c2" rx="2"/>
+<text x="360.1" y="118" font-size="12">2,889</text>
+<rect x="128" y="129" width="155.4" height="18" fill="#246b91" rx="2"/>
+<text x="293.4" y="143" font-size="12">2,021</text>
+<text x="24" y="200" font-size="14">dataset2</text>
+<rect x="128" y="182" width="620.0" height="18" fill="#a6b2c2" rx="2"/>
+<text x="758.0" y="196" font-size="12">8,064</text>
+<rect x="128" y="207" width="619.6" height="18" fill="#246b91" rx="2"/>
+<text x="757.6" y="221" font-size="12">8,059</text>
+<text x="24" y="278" font-size="14">dataset3</text>
+<rect x="128" y="260" width="27.1" height="18" fill="#a6b2c2" rx="2"/>
+<text x="165.1" y="274" font-size="12">352</text>
+<rect x="128" y="285" width="26.0" height="18" fill="#246b91" rx="2"/>
+<text x="164.0" y="299" font-size="12">338</text>
+</g></svg>

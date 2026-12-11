@@ -1,0 +1,121 @@
+{
+    "validation_stage": "M5.1",
+    "validation_type": "structure",
+    "datasets": {
+        "dataset1": {
+            "dataset": "dataset1",
+            "directory": "data/processed/dataset1",
+            "yaml_valid": true,
+            "splits": {
+                "train": {
+                    "split": "train",
+                    "expected_images": 2046,
+                    "images": 2046,
+                    "labels": 2046,
+                    "paired_files": 2046,
+                    "missing_labels": [],
+                    "orphan_labels": [],
+                    "empty_images": [],
+                    "empty_labels": [],
+                    "errors": [],
+                    "status": "PASSED"
+                },
+                "valid": {
+                    "split": "valid",
+                    "expected_images": 578,
+                    "images": 578,
+                    "labels": 578,
+                    "paired_files": 578,
+                    "missing_labels": [],
+                    "orphan_labels": [],
+                    "empty_images": [],
+                    "empty_labels": [],
+                    "errors": [],
+                    "status": "PASSED"
+                },
+                "test": {
+                    "split": "test",
+                    "expected_images": 265,
+                    "images": 265,
+                    "labels": 265,
+                    "paired_files": 265,
+                    "missing_labels": [],
+                    "orphan_labels": [],
+                    "empty_images": [],
+                    "empty_labels": [],
+                    "errors": [],
+                    "status": "PASSED"
+                }
+            },
+            "totals": {
+                "images": 2889,
+                "labels": 2889,
+                "paired_files": 2889
+            },
+            "errors": [],
+            "status": "PASSED"
+        },
+        "dataset2": {
+            "dataset": "dataset2",
+            "directory": "data/processed/dataset2",
+            "yaml_valid": true,
+            "splits": {
+                "train": {
+                    "split": "train",
+                    "expected_images": 6080,
+                    "images": 6080,
+                    "labels": 6080,
+                    "paired_files": 6080,
+                    "missing_labels": [],
+                    "orphan_labels": [],
+                    "empty_images": [],
+                    "empty_labels": [],
+                    "errors": [],
+                    "status": "PASSED"
+                },
+                "valid": {
+                    "split": "valid",
+                    "expected_images": 1337,
+                    "images": 1337,
+                    "labels": 1337,
+                    "paired_files": 1337,
+                    "missing_labels": [],
+                    "orphan_labels": [],
+                    "empty_images": [],
+                    "empty_labels": [],
+                    "errors": [],
+                    "status": "PASSED"
+                },
+                "test": {
+                    "split": "test",
+                    "expected_images": 647,
+                    "images": 647,
+                    "labels": 647,
+                    "paired_files": 647,
+                    "missing_labels": [],
+                    "orphan_labels": [],
+                    "empty_images": [],
+                    "empty_labels": [],
+                    "errors": [],
+                    "status": "PASSED"
+                }
+            },
+            "totals": {
+                "images": 8064,
+                "labels": 8064,
+                "paired_files": 8064
+            },
+            "errors": [],
+            "status": "PASSED"
+        }
+    },
+    "totals": {
+        "datasets_validated": 2,
+        "datasets_passed": 2,
+        "images": 10953,
+        "labels": 10953,
+        "paired_files": 10953
+    },
+    "dataset_modified": false,
+    "validation_status": "PASSED"
+}
